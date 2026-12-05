@@ -4,36 +4,11 @@ import type { Locale, SiteContent } from "@/lib/types";
  * ---------------------------------------------------------------------------
  * EDITABLE SITE CONTENT
  * ---------------------------------------------------------------------------
- * Everything shown on the website lives in this one file: navigation, copy,
- * products, strengths, principles, process, tech stack, leadership and contact
- * details. Update English and Swedish together. Each product uses a cover image
- * and links straight to its live site.
+ * Navigation, page copy, products and section text live here. Contact details,
+ * legal identity and indexing rules live in `src/data/siteConfig.ts` so they
+ * never drift between the header, footer, contact page and schema.
  * ---------------------------------------------------------------------------
  */
-
-const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://myfasset.se"
-).replace(/\/$/, "");
-
-export const site = {
-  name: "MYFASSET",
-  url: siteUrl,
-  founded: "2021",
-  logo: "/myfasset-logo.png",
-  logoAlt: "MYFASSET logo",
-  address: {
-    street: "Nyvången 16A, LGH 1102",
-    postalCode: "302 57",
-    city: "Halmstad",
-    country: "Sweden",
-    countryCode: "SE",
-  },
-  email: "infomyfasset@gmail.com",
-  phone: "0700079377",
-  mapUrl:
-    "https://www.google.com/maps/search/?api=1&query=Nyv%C3%A5ngen%2016A%2C%20302%2057%20Halmstad%2C%20Sweden",
-  ceoPhoto: "/ashraful-alam.png",
-} as const;
 
 const enProducts: SiteContent["products"] = [
   {
@@ -42,9 +17,9 @@ const enProducts: SiteContent["products"] = [
     tagline:
       "A calm oasis in the heart of the city — Scandinavian precision, care for detail and time for you.",
     status: "live",
-    cover: "/products/saloon-sweden.jpg",
+    cover: "/products/saloon-sweden.webp",
     coverAlt:
-      "Saloon Sweden website showing a monochrome salon interior and the heading “The art of feeling good”",
+      "Saloon Sweden website design showing a monochrome hair salon interior and the headline “The art of feeling good”",
     tags: ["Website", "Online booking", "Hair salon"],
     url: "https://saloon-sweden.vercel.app/",
   },
@@ -54,9 +29,9 @@ const enProducts: SiteContent["products"] = [
     tagline:
       "Small-batch celebration cakes, baked in Brunswick — order online, then pick up boxed and chilled.",
     status: "live",
-    cover: "/products/my-sweet-desserts.jpg",
+    cover: "/products/my-sweet-desserts.webp",
     coverAlt:
-      "My Sweet Desserts website with a pink gradient card and the heading “A cake worth clearing your calendar for”",
+      "My Sweet Desserts online cake ordering website with a pink hero card and the headline “A cake worth clearing your calendar for”",
     tags: ["Website", "Online ordering", "Bakery"],
     url: "https://my-sweet-desserts.onrender.com/",
   },
@@ -69,9 +44,9 @@ const svProducts: SiteContent["products"] = [
     tagline:
       "En lugn oas i hjärtat av staden — skandinavisk precision, omtanke om detaljer och tid för dig.",
     status: "live",
-    cover: "/products/saloon-sweden.jpg",
+    cover: "/products/saloon-sweden.webp",
     coverAlt:
-      "Saloon Swedens webbplats med en monokrom salongsmiljö och rubriken “The art of feeling good”",
+      "Saloon Swedens webbplats med en monokrom frisörsalong och rubriken “The art of feeling good”",
     tags: ["Webbplats", "Onlinebokning", "Frisörsalong"],
     url: "https://saloon-sweden.vercel.app/",
   },
@@ -81,9 +56,9 @@ const svProducts: SiteContent["products"] = [
     tagline:
       "Tårtor bakade i små satser i Brunswick — beställ online och hämta, packade och kylda.",
     status: "live",
-    cover: "/products/my-sweet-desserts.jpg",
+    cover: "/products/my-sweet-desserts.webp",
     coverAlt:
-      "My Sweet Desserts webbplats med ett rosa gradientkort och rubriken “A cake worth clearing your calendar for”",
+      "My Sweet Desserts webbplats för tårtbeställning online med ett rosa hero-kort och rubriken “A cake worth clearing your calendar for”",
     tags: ["Webbplats", "Onlinebeställning", "Bageri"],
     url: "https://my-sweet-desserts.onrender.com/",
   },
@@ -92,18 +67,20 @@ const svProducts: SiteContent["products"] = [
 export const content: Record<Locale, SiteContent> = {
   en: {
     meta: {
-      title: "MYFASSET — Software that ships. Products that last.",
-      ogTitle: "MYFASSET | SaaS Development & Custom Software in Sweden",
+      title: "Software Development in Halmstad | MYFASSET",
+      ogTitle: "MYFASSET | Software Development in Halmstad, Sweden",
       description:
-        "MYFASSET is a Halmstad-based Swedish software company delivering SaaS development, web applications, mobile apps and custom software solutions.",
-      ogAlt: "MYFASSET — Swedish software company in Halmstad",
+        "MYFASSET is a Swedish software company in Halmstad building SaaS platforms, web applications and mobile apps for growing businesses across Sweden.",
+      ogAlt: "MYFASSET — Swedish software development company in Halmstad",
       ogImage: "/og-en.png",
       keywords: [
         "MYFASSET",
-        "SaaS company Sweden",
-        "software company Halmstad",
-        "SaaS development",
-        "Swedish software",
+        "Myfasset AB",
+        "software development Halmstad",
+        "SaaS development Sweden",
+        "web application development",
+        "mobile app development",
+        "custom software Sweden",
       ],
     },
     common: {
@@ -114,7 +91,7 @@ export const content: Record<Locale, SiteContent> = {
       toggleTheme: "Toggle colour theme",
       language: "Language",
       primaryNav: "Primary navigation",
-      logoAlt: "MYFASSET logo",
+      logoAlt: "MYFASSET — Myfasset AB logo",
       newTab: "(opens in a new tab)",
     },
     languageSwitch: {
@@ -125,94 +102,104 @@ export const content: Record<Locale, SiteContent> = {
       toSv: "Switch to Swedish",
     },
     nav: [
-      { label: "About", href: "#about" },
-      { label: "Strengths", href: "#strengths" },
-      { label: "Products", href: "#products" },
-      { label: "Process", href: "#process" },
-      { label: "Leadership", href: "#leadership" },
-      { label: "Contact", href: "#contact" },
+      { label: "Services", href: "/services" },
+      { label: "Products", href: "/products" },
+      { label: "Locations", href: "/locations" },
+      { label: "About", href: "/about" },
+      { label: "Contact", href: "/contact" },
     ],
     header: {
-      cta: "Get in touch",
+      cta: "Book a consultation",
+      phoneLabel: "Call us",
     },
     hero: {
-      kicker: "Software company · Halmstad, Sweden",
-      titleTop: "Software that ships.",
-      titleBottom: "Products that last.",
+      kicker: "Software development company · Halmstad, Sweden",
+      titleTop: "MYFASSET builds",
+      titleBottom: "software that ships.",
       subheading:
-        "We design, build and run SaaS products for teams that depend on them every day.",
-      primaryCta: "View our products",
-      secondaryCta: "Contact us",
-      meta: "Est. 2021 · Halmstad, Sweden",
+        "SaaS platforms, web applications and mobile apps for Swedish businesses — designed, built and run by one senior team in Halmstad.",
+      primaryCta: "Explore our services",
+      secondaryCta: "Book a consultation",
+      meta: "Myfasset AB · Founded 2021 · Halmstad, Sweden",
     },
     about: {
-      kicker: "About us",
-      title: "Who we are",
+      kicker: "About MYFASSET",
+      title: "A Swedish software company built around the work",
       body: [
-        "MYFASSET is a software company based in Halmstad, Sweden. Since 2021 we have designed, built and shipped SaaS products for businesses and teams that rely on cloud software every day.",
-        "We believe good software should be clear, dependable and easy to adopt. Our work is shaped by a Scandinavian approach to design: simple, functional and free of clutter.",
+        "MYFASSET is the brand of Myfasset AB, a software company registered in Halmstad, Sweden. Since 2021 we have designed, built and shipped SaaS products, web applications and mobile apps for businesses that depend on them every day.",
+        "We are deliberately small. The people who scope your project are the people who design, build and support it — so decisions are fast, communication is direct and nothing gets lost between sales and delivery.",
+        "Our work follows a Scandinavian approach to product design: clear interfaces, honest copy and no unnecessary complexity. We would rather ship a focused product that works than a long list of features that does not.",
       ],
       missionLabel: "Our mission",
       mission:
-        "To turn good ideas into reliable software products that people and teams are glad to use.",
+        "To turn a clear business problem into reliable software that people are glad to use — and that keeps working after launch.",
       stats: [
-        { value: "2021", label: "Founded" },
-        { value: "SaaS", label: "Our focus" },
-        { value: "SE", label: "Halmstad, Sweden" },
+        { value: "2021", label: "Founded in Halmstad" },
+        { value: "AB", label: "Registered in Sweden" },
+        { value: "2", label: "Live products" },
       ],
     },
-    strengths: {
+    servicesSection: {
       kicker: "What we do",
+      title: "Software development services",
+      intro:
+        "Four focused services, one senior team. Choose the engagement that matches where you are now — or talk to us and we will recommend the smallest useful next step.",
+      cta: "See all services",
+      allServices: "All services",
+    },
+    strengths: {
+      kicker: "How we work",
       title: "Build. Ship. Run.",
-      intro: "One team, from the first sketch to the product in production.",
+      intro: "One team from the first sketch to the product in production.",
       items: [
         {
           number: "01",
           title: "Build",
           description:
-            "We design and engineer SaaS products from the first idea to a polished, working application, with clean architecture and a clear user experience.",
+            "We turn a clear problem into a working product: product scope, interface design and engineering in one continuous loop.",
         },
         {
           number: "02",
           title: "Ship",
           description:
-            "Small, frequent releases get real value to customers sooner. We automate testing and delivery so shipping is routine, not an event.",
+            "Small, frequent releases put real value in front of users sooner. Automated tests and delivery make shipping routine, not an event.",
         },
         {
           number: "03",
           title: "Run",
           description:
-            "We operate what we build: monitoring, updates and support, so our products stay fast, available and secure over time.",
+            "We stay responsible after launch: monitoring, updates, security patches and support, so the product keeps earning its place.",
         },
       ],
     },
     principles: {
-      kicker: "How we work",
-      title: "Our principles",
-      intro: "Four commitments that shape every product decision.",
+      kicker: "Our principles",
+      title: "Four commitments that shape every decision",
+      intro:
+        "These are not values on a wall. They are the questions we ask before we ship.",
       items: [
         {
           title: "Clarity",
           description:
-            "Simple products and plain language. If it needs a manual, we keep refining it.",
+            "Plain language, obvious interfaces and no hidden behaviour. If a screen needs a manual, we keep refining it.",
           icon: "clarity",
         },
         {
           title: "Reliability",
           description:
-            "Software people can depend on, every day, at any scale.",
+            "The product should work on a normal Tuesday, not only in a demo. We test the boring paths as carefully as the happy ones.",
           icon: "reliability",
         },
         {
           title: "Security",
           description:
-            "Privacy and security are designed in from the start, not added later.",
+            "Privacy, access control and data handling are designed in from the start — not bolted on before launch.",
           icon: "security",
         },
         {
           title: "Momentum",
           description:
-            "We ship in small steps, learn quickly and keep improving.",
+            "Small steps, frequent releases and a short feedback loop. Progress should be visible, not promised.",
           icon: "momentum",
         },
       ],
@@ -232,58 +219,62 @@ export const content: Record<Locale, SiteContent> = {
     products: enProducts,
     process: {
       kicker: "Our approach",
-      title: "From idea to live product",
-      intro: "A steady path from first conversation to continuous improvement.",
+      title: "From first conversation to live product",
+      intro:
+        "A steady path with clear checkpoints, so you always know what is happening and what comes next.",
       steps: [
         {
           title: "Discover",
-          description: "Understand the problem, the users and the goal.",
+          description:
+            "We agree on the problem, the users, the constraints and what success looks like.",
         },
         {
           title: "Design",
           description:
-            "Shape the experience with simple, testable prototypes.",
+            "We shape the core flow with simple prototypes before writing production code.",
         },
         {
           title: "Build",
           description:
-            "Engineer in short cycles with automated quality checks.",
+            "We engineer in short cycles with automated tests, reviews and a working demo at every checkpoint.",
         },
         {
           title: "Launch",
-          description: "Release safely, measure and listen to feedback.",
+          description:
+            "We release carefully, monitor the result and fix what real usage reveals.",
         },
         {
           title: "Improve",
-          description: "Iterate continuously based on real usage.",
+          description:
+            "We keep iterating on the parts that matter, with a backlog you can see and prioritise.",
         },
       ],
     },
     why: {
       kicker: "Why MYFASSET",
-      title: "What you can expect from us",
+      title: "What working with us actually looks like",
       intro:
-        "A small, senior team with a long-term view and no unnecessary layers.",
+        "No account managers, no hand-offs and no surprises buried in a statement of work.",
       items: [
         {
-          title: "A focused partner",
+          title: "Direct access to the people doing the work",
           description:
-            "We do one thing well: building and shipping SaaS products.",
+            "You speak with the designers and developers building your product, not a layer of sales people.",
         },
         {
-          title: "Nordic quality",
+          title: "A scope you can hold us to",
           description:
-            "Careful design, honest communication and long-term thinking.",
+            "We agree on the smallest useful release, the milestones and the acceptance criteria before work starts.",
         },
         {
-          title: "Transparent delivery",
+          title: "You own what we build",
           description:
-            "Regular releases and clear progress, with no surprises.",
+            "The repository, infrastructure and documentation are yours. We do not lock you into our tools or our team.",
         },
         {
-          title: "Built to last",
+          title: "Support after launch",
           description:
-            "Maintainable code and products designed to grow with you.",
+            "We can stay on for monitoring, fixes and improvements — or hand over cleanly with everything documented.",
         },
       ],
     },
@@ -291,7 +282,7 @@ export const content: Record<Locale, SiteContent> = {
       kicker: "Technology",
       title: "A pragmatic stack",
       description:
-        "Tools selected for reliability, speed and long-term maintainability. Every product gets the stack it actually needs.",
+        "Tools chosen for reliability, speed and long-term maintainability. Every product gets the stack it actually needs — not the one that is fashionable this quarter.",
       items: [
         "TypeScript",
         "React",
@@ -305,31 +296,28 @@ export const content: Record<Locale, SiteContent> = {
         "Vercel",
       ],
     },
-    leadership: {
-      kicker: "Leadership",
-      title: "A team close to the work",
-      intro: "Small team, clear ownership and short lines of communication.",
-      name: "Ashraful Alam",
-      role: "CEO & Founder",
-      location: "Halmstad, Sweden",
-      bio: "As the Founder & CEO of MYFASSET, my vision is to build innovative technology solutions that empower businesses to grow and succeed in the digital world. We focus on SaaS development, web applications, mobile apps and custom software solutions. Our mission is to simplify business operations through smart, scalable and user-friendly technology. At MYFASSET, we turn ideas into digital solutions for a smarter future.",
-      photoAlt: "Portrait of Ashraful Alam",
+    locationsSection: {
+      kicker: "Where we work",
+      title: "Software development across Sweden",
+      intro:
+        "We are based in Halmstad and work with businesses across Sweden. Most delivery happens remotely; workshops and meetings can happen on site when they add value.",
+      cta: "See all locations",
+      allLocations: "All locations",
     },
     contact: {
       kicker: "Contact",
-      title: "Let's build something together",
+      title: "Tell us what you are building",
       intro:
-        "Tell us what you are working on. We will get back to you as soon as we can.",
+        "You will speak directly with the people who will design and build it. Send a short brief, ask a question or book a call — we will reply with clear next steps.",
       companyLabel: "Company",
-      companyName: "MYFASSET",
-      companyMeta: "Software company · Est. 2021",
+      companyMeta: "Software development · Founded 2021",
       addressLabel: "Address",
       addressCountry: "Sweden",
       emailLabel: "Email",
       phoneLabel: "Phone",
       mapLabel: "Open in Google Maps",
       formNote:
-        "Template form — connect an email or form service before launch.",
+        "This form is ready to connect to your email or form service before launch.",
       form: {
         formTitle: "Send a message",
         nameLabel: "Name",
@@ -337,12 +325,13 @@ export const content: Record<Locale, SiteContent> = {
         emailLabel: "Email",
         emailPlaceholder: "you@company.com",
         messageLabel: "Message",
-        messagePlaceholder: "Tell us about your project or idea.",
+        messagePlaceholder:
+          "Tell us what you are building, what is not working today and what a good outcome looks like.",
         submit: "Send message",
         sending: "Sending…",
         successTitle: "Thanks for reaching out.",
         successText:
-          "Your message has been received. We will get back to you as soon as we can.",
+          "Your message has been received. We will reply with next steps as soon as we can.",
         sendAnother: "Send another message",
         requiredHint: "All fields are required.",
         errors: {
@@ -355,27 +344,31 @@ export const content: Record<Locale, SiteContent> = {
     footer: {
       tagline: "Software that ships. Products that last.",
       exploreLabel: "Explore",
+      servicesLabel: "Services",
       contactLabel: "Contact",
       addressLabel: "Address",
-      copyright: "© 2026 MYFASSET",
+      copyright: "© 2026 Myfasset AB",
       location: "Halmstad, Sweden",
+      legalLine: "Registered in Sweden · Org. 559314-7407",
     },
   },
 
   sv: {
     meta: {
-      title: "MYFASSET — Mjukvara som levererar. Produkter som håller.",
-      ogTitle: "MYFASSET | SaaS-utveckling och skräddarsydd mjukvara i Sverige",
+      title: "Mjukvaruutveckling i Halmstad | MYFASSET",
+      ogTitle: "MYFASSET | Mjukvaruutveckling i Halmstad, Sverige",
       description:
-        "MYFASSET är ett mjukvaruföretag i Halmstad som levererar SaaS-utveckling, webbapplikationer, mobilappar och skräddarsydda mjukvarulösningar.",
+        "MYFASSET är ett svenskt mjukvaruföretag i Halmstad som bygger SaaS-plattformar, webbapplikationer och mobilappar för växande företag i hela Sverige.",
       ogAlt: "MYFASSET — svenskt mjukvaruföretag i Halmstad",
       ogImage: "/og-sv.png",
       keywords: [
         "MYFASSET",
-        "SaaS-företag Sverige",
-        "mjukvaruföretag Halmstad",
-        "SaaS-utveckling",
-        "svensk mjukvara",
+        "Myfasset AB",
+        "mjukvaruutveckling Halmstad",
+        "SaaS-utveckling Sverige",
+        "webbapplikationer",
+        "mobilappar",
+        "skräddarsydd mjukvara",
       ],
     },
     common: {
@@ -386,7 +379,7 @@ export const content: Record<Locale, SiteContent> = {
       toggleTheme: "Byt färgtema",
       language: "Språk",
       primaryNav: "Huvudmeny",
-      logoAlt: "MYFASSET logotyp",
+      logoAlt: "MYFASSET — Myfasset AB logotyp",
       newTab: "(öppnas i en ny flik)",
     },
     languageSwitch: {
@@ -397,94 +390,104 @@ export const content: Record<Locale, SiteContent> = {
       toSv: "Byt till svenska",
     },
     nav: [
-      { label: "Om oss", href: "#about" },
-      { label: "Styrkor", href: "#strengths" },
-      { label: "Produkter", href: "#products" },
-      { label: "Process", href: "#process" },
-      { label: "Ledarskap", href: "#leadership" },
-      { label: "Kontakt", href: "#contact" },
+      { label: "Tjänster", href: "/services" },
+      { label: "Produkter", href: "/products" },
+      { label: "Platser", href: "/locations" },
+      { label: "Om oss", href: "/about" },
+      { label: "Kontakt", href: "/contact" },
     ],
     header: {
-      cta: "Hör av dig",
+      cta: "Boka ett samtal",
+      phoneLabel: "Ring oss",
     },
     hero: {
-      kicker: "Mjukvaruföretag · Halmstad, Sverige",
-      titleTop: "Mjukvara som levererar.",
-      titleBottom: "Produkter som håller.",
+      kicker: "Mjukvaruutvecklingsföretag · Halmstad, Sverige",
+      titleTop: "MYFASSET bygger",
+      titleBottom: "mjukvara som levererar.",
       subheading:
-        "Vi utformar, bygger och driver SaaS-produkter för team som är beroende av dem varje dag.",
-      primaryCta: "Se våra produkter",
-      secondaryCta: "Kontakta oss",
-      meta: "Grundat 2021 · Halmstad, Sverige",
+        "SaaS-plattformar, webbapplikationer och mobilappar för svenska företag — designade, byggda och drivna av ett senior team i Halmstad.",
+      primaryCta: "Utforska våra tjänster",
+      secondaryCta: "Boka ett samtal",
+      meta: "Myfasset AB · Grundat 2021 · Halmstad, Sverige",
     },
     about: {
-      kicker: "Om oss",
-      title: "Vilka vi är",
+      kicker: "Om MYFASSET",
+      title: "Ett svenskt mjukvaruföretag byggt kring arbetet",
       body: [
-        "MYFASSET är ett mjukvaruföretag i Halmstad. Sedan 2021 har vi utformat, byggt och levererat SaaS-produkter till företag och team som använder molnbaserad mjukvara varje dag.",
-        "Vi tror att bra mjukvara ska vara tydlig, pålitlig och lätt att ta till sig. Vårt arbete formas av en skandinavisk syn på design: enkel, funktionell och fri från krångel.",
+        "MYFASSET är varumärket för Myfasset AB, ett mjukvaruföretag registrerat i Halmstad. Sedan 2021 har vi designat, byggt och levererat SaaS-produkter, webbapplikationer och mobilappar för företag som är beroende av dem varje dag.",
+        "Vi är medvetet små. De som planerar ditt projekt är också de som designar, bygger och supportar det — så beslut går snabbt, kommunikationen är direkt och inget tappas bort mellan sälj och leverans.",
+        "Vårt arbete följer en skandinavisk syn på produktdesign: tydliga gränssnitt, ärlig text och ingen onödig komplexitet. Vi levererar hellre en fokuserad produkt som fungerar än en lång lista med funktioner som inte gör det.",
       ],
       missionLabel: "Vårt uppdrag",
       mission:
-        "Att förvandla goda idéer till pålitliga mjukvaruprodukter som människor och team gärna använder.",
+        "Att förvandla ett tydligt affärsproblem till pålitlig mjukvara som människor gärna använder — och som fortsätter att fungera efter lansering.",
       stats: [
-        { value: "2021", label: "Grundat" },
-        { value: "SaaS", label: "Vårt fokus" },
-        { value: "SE", label: "Halmstad, Sverige" },
+        { value: "2021", label: "Grundat i Halmstad" },
+        { value: "AB", label: "Registrerat i Sverige" },
+        { value: "2", label: "Liveprodukter" },
       ],
     },
-    strengths: {
+    servicesSection: {
       kicker: "Det här gör vi",
+      title: "Tjänster inom mjukvaruutveckling",
+      intro:
+        "Fyra fokuserade tjänster, ett senior team. Välj det upplägg som passar var du är nu — eller prata med oss så föreslår vi minsta användbara nästa steg.",
+      cta: "Se alla tjänster",
+      allServices: "Alla tjänster",
+    },
+    strengths: {
+      kicker: "Så arbetar vi",
       title: "Bygga. Leverera. Driva.",
-      intro: "Ett team, från första skiss till produkt i drift.",
+      intro: "Ett team från första skiss till produkt i drift.",
       items: [
         {
           number: "01",
           title: "Bygga",
           description:
-            "Vi utformar och utvecklar SaaS-produkter från första idén till en polerad, fungerande applikation, med ren arkitektur och en tydlig användarupplevelse.",
+            "Vi förvandlar ett tydligt problem till en fungerande produkt: produktomfattning, gränssnittsdesign och utveckling i en sammanhängande loop.",
         },
         {
           number: "02",
           title: "Leverera",
           description:
-            "Små, täta releaser ger kunderna verkligt värde snabbare. Vi automatiserar testning och leverans så att releaser blir rutin, inte en händelse.",
+            "Små, täta releaser ger användarna verkligt värde snabbare. Automatiserade tester och leverans gör releasing till rutin, inte en händelse.",
         },
         {
           number: "03",
           title: "Driva",
           description:
-            "Vi driver det vi bygger: övervakning, uppdateringar och support, så att våra produkter förblir snabba, tillgängliga och säkra över tid.",
+            "Vi tar ansvar även efter lansering: övervakning, uppdateringar, säkerhetsfixar och support, så att produkten fortsätter att förtjäna sin plats.",
         },
       ],
     },
     principles: {
-      kicker: "Så arbetar vi",
-      title: "Våra principer",
-      intro: "Fyra åtaganden som formar varje produktbeslut.",
+      kicker: "Våra principer",
+      title: "Fyra åtaganden som formar varje beslut",
+      intro:
+        "Det är inte värderingar på en vägg. Det är frågorna vi ställer innan vi levererar.",
       items: [
         {
           title: "Tydlighet",
           description:
-            "Enkla produkter och klart språk. Behövs en manual fortsätter vi att förfina.",
+            "Klart språk, självklara gränssnitt och inget dolt beteende. Om en skärm behöver en manual fortsätter vi att förfina den.",
           icon: "clarity",
         },
         {
           title: "Pålitlighet",
           description:
-            "Mjukvara som människor kan lita på, varje dag och i alla skalor.",
+            "Produkten ska fungera en vanlig tisdag, inte bara i en demo. Vi testar de tråkiga vägarna lika noggrant som de lyckliga.",
           icon: "reliability",
         },
         {
           title: "Säkerhet",
           description:
-            "Integritet och säkerhet byggs in från start, inte i efterhand.",
+            "Integritet, åtkomstkontroll och datahantering byggs in från start — inte skruvas på före lansering.",
           icon: "security",
         },
         {
           title: "Framfart",
           description:
-            "Vi levererar i små steg, lär oss snabbt och förbättrar hela tiden.",
+            "Små steg, täta releaser och en kort återkopplingsloop. Framsteg ska synas, inte lovas.",
           icon: "momentum",
         },
       ],
@@ -504,58 +507,62 @@ export const content: Record<Locale, SiteContent> = {
     products: svProducts,
     process: {
       kicker: "Vårt arbetssätt",
-      title: "Från idé till lanserad produkt",
-      intro: "En stadig väg från första samtal till kontinuerlig förbättring.",
+      title: "Från första samtal till lanserad produkt",
+      intro:
+        "En stadig väg med tydliga kontrollpunkter, så att du alltid vet vad som händer och vad som kommer härnäst.",
       steps: [
         {
           title: "Upptäcka",
-          description: "Förstå problemet, användarna och målet.",
+          description:
+            "Vi enas om problemet, användarna, ramarna och vad ett lyckat resultat betyder.",
         },
         {
           title: "Designa",
           description:
-            "Forma upplevelsen med enkla, testbara prototyper.",
+            "Vi formar kärnflödet med enkla prototyper innan vi skriver produktionskod.",
         },
         {
           title: "Bygga",
           description:
-            "Utveckla i korta cykler med automatiserade kvalitetskontroller.",
+            "Vi utvecklar i korta cykler med automatiserade tester, granskning och en fungerande demo vid varje kontrollpunkt.",
         },
         {
           title: "Lansera",
-          description: "Släpp tryggt, mät och lyssna på feedback.",
+          description:
+            "Vi lanserar försiktigt, mäter resultatet och åtgärdar det som verklig användning avslöjar.",
         },
         {
           title: "Förbättra",
-          description: "Iterera kontinuerligt utifrån verklig användning.",
+          description:
+            "Vi fortsätter iterera på det som spelar roll, med en backlog som du kan se och prioritera.",
         },
       ],
     },
     why: {
       kicker: "Varför MYFASSET",
-      title: "Det kan du förvänta dig av oss",
+      title: "Så ser ett samarbete med oss ut",
       intro:
-        "Ett litet, erfaret team med långsiktig blick och utan onödiga lager.",
+        "Inga account managers, inga överlämningar och inga överraskningar gömda i ett avtal.",
       items: [
         {
-          title: "En fokuserad partner",
+          title: "Direktkontakt med de som gör arbetet",
           description:
-            "Vi gör en sak bra: bygger och levererar SaaS-produkter.",
+            "Du pratar med designerna och utvecklarna som bygger din produkt, inte med ett lager säljare.",
         },
         {
-          title: "Nordisk kvalitet",
+          title: "En omfattning du kan hålla oss till",
           description:
-            "Omsorgsfull design, ärlig kommunikation och långsiktigt tänkande.",
+            "Vi enas om minsta användbara release, milstolpar och acceptanskriterier innan arbetet börjar.",
         },
         {
-          title: "Transparent leverans",
+          title: "Du äger det vi bygger",
           description:
-            "Regelbundna releaser och tydliga framsteg, utan överraskningar.",
+            "Repository, infrastruktur och dokumentation är dina. Vi låser dig inte till våra verktyg eller vårt team.",
         },
         {
-          title: "Byggt för att hålla",
+          title: "Support efter lansering",
           description:
-            "Underhållbar kod och produkter som växer med dig.",
+            "Vi kan stanna för övervakning, fixar och förbättringar — eller lämna över rent med allt dokumenterat.",
         },
       ],
     },
@@ -563,7 +570,7 @@ export const content: Record<Locale, SiteContent> = {
       kicker: "Teknik",
       title: "En pragmatisk teknikstack",
       description:
-        "Verktyg valda för pålitlighet, fart och långsiktigt underhåll. Varje produkt får den stack den faktiskt behöver.",
+        "Verktyg valda för pålitlighet, fart och långsiktigt underhåll. Varje produkt får den stack den faktiskt behöver — inte den som är trendig just nu.",
       items: [
         "TypeScript",
         "React",
@@ -577,31 +584,28 @@ export const content: Record<Locale, SiteContent> = {
         "Vercel",
       ],
     },
-    leadership: {
-      kicker: "Ledarskap",
-      title: "Ett team nära arbetet",
-      intro: "Litet team, tydligt ansvar och korta beslutsvägar.",
-      name: "Ashraful Alam",
-      role: "VD och grundare",
-      location: "Halmstad, Sverige",
-      bio: "Som grundare och VD för MYFASSET är min vision att utveckla innovativa teknologilösningar som hjälper företag att växa och lyckas i den digitala världen. Vi fokuserar på SaaS-utveckling, webbapplikationer, mobilappar och skräddarsydda mjukvarulösningar. Vårt uppdrag är att förenkla affärsverksamheten genom smart, skalbar och användarvänlig teknik. På MYFASSET förvandlar vi idéer till digitala lösningar för en smartare framtid.",
-      photoAlt: "Porträtt av Ashraful Alam",
+    locationsSection: {
+      kicker: "Var vi arbetar",
+      title: "Mjukvaruutveckling i hela Sverige",
+      intro:
+        "Vi utgår från Halmstad och arbetar med företag i hela Sverige. Det mesta sker på distans; workshopar och möten kan ske på plats när det tillför värde.",
+      cta: "Se alla platser",
+      allLocations: "Alla platser",
     },
     contact: {
       kicker: "Kontakt",
-      title: "Låt oss bygga något tillsammans",
+      title: "Berätta vad du bygger",
       intro:
-        "Berätta vad du arbetar med. Vi återkommer så snart vi kan.",
+        "Du pratar direkt med de som ska designa och bygga det. Skicka en kort beskrivning, ställ en fråga eller boka ett samtal — vi svarar med tydliga nästa steg.",
       companyLabel: "Företag",
-      companyName: "MYFASSET",
-      companyMeta: "Mjukvaruföretag · Grundat 2021",
+      companyMeta: "Mjukvaruutveckling · Grundat 2021",
       addressLabel: "Adress",
       addressCountry: "Sverige",
       emailLabel: "E-post",
       phoneLabel: "Telefon",
       mapLabel: "Öppna i Google Maps",
       formNote:
-        "Mallformulär — koppla till en e-post- eller formulärtjänst före lansering.",
+        "Formuläret är redo att kopplas till din e-post- eller formulärtjänst före lansering.",
       form: {
         formTitle: "Skicka ett meddelande",
         nameLabel: "Namn",
@@ -609,12 +613,13 @@ export const content: Record<Locale, SiteContent> = {
         emailLabel: "E-post",
         emailPlaceholder: "du@foretag.se",
         messageLabel: "Meddelande",
-        messagePlaceholder: "Berätta om ditt projekt eller din idé.",
+        messagePlaceholder:
+          "Berätta vad du bygger, vad som inte fungerar i dag och hur ett bra resultat ser ut.",
         submit: "Skicka meddelande",
         sending: "Skickar…",
         successTitle: "Tack för ditt meddelande.",
         successText:
-          "Vi har tagit emot ditt meddelande och återkommer så snart vi kan.",
+          "Vi har tagit emot ditt meddelande och återkommer med nästa steg så snart vi kan.",
         sendAnother: "Skicka ett till meddelande",
         requiredHint: "Alla fält är obligatoriska.",
         errors: {
@@ -627,10 +632,12 @@ export const content: Record<Locale, SiteContent> = {
     footer: {
       tagline: "Mjukvara som levererar. Produkter som håller.",
       exploreLabel: "Utforska",
+      servicesLabel: "Tjänster",
       contactLabel: "Kontakt",
       addressLabel: "Adress",
-      copyright: "© 2026 MYFASSET",
+      copyright: "© 2026 Myfasset AB",
       location: "Halmstad, Sverige",
+      legalLine: "Registrerat i Sverige · Org.nr 559314-7407",
     },
   },
 };
