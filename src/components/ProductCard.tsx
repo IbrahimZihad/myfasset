@@ -26,10 +26,10 @@ export function ProductCard({
         <Image
           src={product.cover}
           alt={product.coverAlt}
-          fill
-          unoptimized
+          width={1200}
+          height={675}
           sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.025]"
+          className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.025]"
         />
         <ProductStatusBadge
           status={product.status}

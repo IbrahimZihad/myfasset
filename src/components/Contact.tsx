@@ -1,12 +1,12 @@
 import { ContactForm } from "@/components/ContactForm";
 import { SectionHeading } from "@/components/SectionHeading";
-import { site } from "@/data/content";
+import { siteConfig } from "@/data/siteConfig";
 import { getContent, type Locale } from "@/lib/i18n";
 import { revealDelay } from "@/lib/utils";
 
 export function Contact({ locale }: { locale: Locale }) {
   const t = getContent(locale);
-  const addressLine = `${site.address.postalCode} ${site.address.city}, ${t.contact.addressCountry}`;
+  const addressLine = `${siteConfig.address.postalCode} ${siteConfig.address.city}, ${t.contact.addressCountry}`;
 
   return (
     <section
@@ -45,7 +45,7 @@ export function Contact({ locale }: { locale: Locale }) {
                   {t.contact.companyLabel}
                 </p>
                 <p className="mt-2 font-display text-2xl font-extrabold text-white">
-                  {t.contact.companyName}
+                  {siteConfig.legalName}
                 </p>
                 <p className="mt-1 text-sm text-white/65">
                   {t.contact.companyMeta}
@@ -56,12 +56,12 @@ export function Contact({ locale }: { locale: Locale }) {
                     {t.contact.addressLabel}
                   </p>
                   <address className="mt-2 text-sm not-italic leading-relaxed text-white/85">
-                    {site.address.street}
+                    {siteConfig.address.street}
                     <br />
                     {addressLine}
                   </address>
                   <a
-                    href={site.mapUrl}
+                    href={siteConfig.mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-light underline decoration-gold/40 underline-offset-4 hover:decoration-gold-light"
@@ -89,10 +89,10 @@ export function Contact({ locale }: { locale: Locale }) {
                       {t.contact.emailLabel}
                     </p>
                     <a
-                      href={`mailto:${site.email}`}
+                      href={`mailto:${siteConfig.email}`}
                       className="mt-2 block text-sm text-white/85 hover:text-gold-light"
                     >
-                      {site.email}
+                      {siteConfig.email}
                     </a>
                   </div>
                   <div>
@@ -100,10 +100,10 @@ export function Contact({ locale }: { locale: Locale }) {
                       {t.contact.phoneLabel}
                     </p>
                     <a
-                      href={`tel:${site.phone}`}
+                      href={`tel:${siteConfig.phone.href}`}
                       className="mt-2 block text-sm text-white/85 hover:text-gold-light"
                     >
-                      {site.phone}
+                      {siteConfig.phone.display}
                     </a>
                   </div>
                 </div>

@@ -210,6 +210,7 @@ export const content: Record<Locale, SiteContent> = {
       intro:
         "A focused portfolio of digital products, built and run by the same team. Visit each live site to see it in action.",
       visitSite: "Visit website",
+      allProducts: "View all products",
       statusLabels: {
         live: "Live",
         beta: "Beta",
@@ -498,6 +499,7 @@ export const content: Record<Locale, SiteContent> = {
       intro:
         "En fokuserad portfölj av digitala produkter, byggda och drivna av samma team. Besök varje live-sajt för att se den i praktiken.",
       visitSite: "Besök webbplatsen",
+      allProducts: "Se alla produkter",
       statusLabels: {
         live: "Live",
         beta: "Beta",

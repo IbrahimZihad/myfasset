@@ -133,6 +133,7 @@ export interface SiteContent {
     title: string;
     intro: string;
     visitSite: string;
+    allProducts: string;
     statusLabels: Record<ProductStatus, string>;
   };
   products: Product[];

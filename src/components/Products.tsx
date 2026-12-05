@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { getContent, type Locale } from "@/lib/i18n";
@@ -38,6 +39,12 @@ export function Products({ locale }: { locale: Locale }) {
               />
             </div>
           ))}
+        </div>
+
+        <div className="mt-8" data-reveal>
+          <Link href={`/${locale}/products`} className="btn btn-navy">
+            {t.productsSection.allProducts}
+          </Link>
         </div>
       </div>
     </section>
