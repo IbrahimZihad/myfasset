@@ -603,6 +603,7 @@ export const servicePageCopy: Record<Locale, ServicePageCopy> = {
     outcomesTitle: "Det här får du",
     faqTitle: "Vanliga frågor",
     relatedTitle: "Relaterade tjänster",
+    relatedCta: "Visa tjänst",
     ctaTitle: "Osäker på vilken tjänst som passar?",
     ctaText:
       "Berätta vad du försöker lösa. Vi föreslår minsta användbara nästa steg — även om det inte är en full utveckling.",
