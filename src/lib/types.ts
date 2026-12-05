@@ -90,6 +90,7 @@ export interface SiteContent {
   nav: NavItem[];
   header: {
     cta: string;
+    phoneLabel: string;
   };
   hero: {
     kicker: string;
@@ -107,6 +108,13 @@ export interface SiteContent {
     missionLabel: string;
     mission: string;
     stats: Stat[];
+  };
+  servicesSection: {
+    kicker: string;
+    title: string;
+    intro: string;
+    cta: string;
+    allServices: string;
   };
   strengths: {
     kicker: string;
@@ -146,22 +154,18 @@ export interface SiteContent {
     description: string;
     items: string[];
   };
-  leadership: {
+  locationsSection: {
     kicker: string;
     title: string;
     intro: string;
-    name: string;
-    role: string;
-    location: string;
-    bio: string;
-    photoAlt: string;
+    cta: string;
+    allLocations: string;
   };
   contact: {
     kicker: string;
     title: string;
     intro: string;
     companyLabel: string;
-    companyName: string;
     companyMeta: string;
     addressLabel: string;
     addressCountry: string;
@@ -174,9 +178,11 @@ export interface SiteContent {
   footer: {
     tagline: string;
     exploreLabel: string;
+    servicesLabel: string;
     contactLabel: string;
     addressLabel: string;
     copyright: string;
     location: string;
+    legalLine: string;
   };
 }
