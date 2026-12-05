@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SectionHeading } from "@/components/SectionHeading";
 import { getContent, type Locale } from "@/lib/i18n";
 import { revealDelay } from "@/lib/utils";
@@ -29,6 +30,24 @@ export function About({ locale }: { locale: Locale }) {
             {t.about.body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            <Link
+              href={`/${locale}/about`}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-gold-ink underline decoration-gold/50 underline-offset-4 hover:decoration-gold-ink"
+            >
+              {locale === "sv" ? "Läs mer om MYFASSET" : "Read more about MYFASSET"}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </Link>
           </div>
 
           <div

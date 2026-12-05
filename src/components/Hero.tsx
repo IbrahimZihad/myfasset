@@ -88,7 +88,7 @@ export function Hero({ locale }: { locale: Locale }) {
             {t.hero.subheading}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Link href={`/${locale}#products`} className="btn btn-primary">
+            <Link href={`/${locale}/services`} className="btn btn-primary">
               {t.hero.primaryCta}
               <svg
                 aria-hidden="true"
@@ -104,7 +104,7 @@ export function Hero({ locale }: { locale: Locale }) {
               </svg>
             </Link>
             <Link
-              href={`/${locale}#contact`}
+              href={`/${locale}/contact`}
               className="btn btn-outline-light"
             >
               {t.hero.secondaryCta}

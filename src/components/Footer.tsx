@@ -1,17 +1,19 @@
 ﻿import Link from "next/link";
 import { Logo } from "@/components/Logo";
-import { site } from "@/data/content";
+import { getServices } from "@/data/services";
+import { siteConfig } from "@/data/siteConfig";
 import { getContent, type Locale } from "@/lib/i18n";
 
 export function Footer({ locale }: { locale: Locale }) {
   const t = getContent(locale);
-  const addressLine = `${site.address.postalCode} ${site.address.city}, ${t.contact.addressCountry}`;
+  const services = getServices(locale);
+  const addressLine = `${siteConfig.address.postalCode} ${siteConfig.address.city}, ${t.contact.addressCountry}`;
 
   return (
     <footer className="bg-navy-deep text-white">
       <div className="h-1 w-full bg-gold" aria-hidden="true" />
       <div className="container-page py-14 sm:py-16">
-        <div className="grid gap-10 lg:grid-cols-[1.35fr_0.7fr_1fr] lg:gap-14">
+        <div className="grid gap-10 lg:grid-cols-[1.2fr_0.7fr_0.9fr_1.1fr] lg:gap-12">
           <div>
             <Logo
               alt={t.common.logoAlt}
@@ -25,6 +27,11 @@ export function Footer({ locale }: { locale: Locale }) {
               className="mt-5 block h-1 w-12 rounded-full bg-gold"
               aria-hidden="true"
             />
+            <p className="mt-5 text-sm text-white/65">
+              {siteConfig.legalName}
+              <br />
+              {t.footer.legalLine}
+            </p>
           </div>
 
           <nav aria-label={t.common.primaryNav}>
@@ -49,6 +56,28 @@ export function Footer({ locale }: { locale: Locale }) {
             </ul>
           </nav>
 
+          <nav aria-label={t.footer.servicesLabel}>
+            <h2 className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-gold-light">
+              {t.footer.servicesLabel}
+            </h2>
+            <ul className="mt-5 space-y-3">
+              {services.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    href={`/${locale}/services/${service.slug}`}
+                    className="group inline-flex items-start gap-2.5 text-sm text-white/75 transition-colors hover:text-gold-light"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-1.5 block h-1.5 w-1.5 shrink-0 bg-gold"
+                    />
+                    <span>{service.name}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
           <div>
             <h2 className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-gold-light">
               {t.footer.contactLabel}
@@ -59,12 +88,12 @@ export function Footer({ locale }: { locale: Locale }) {
                   {t.footer.addressLabel}
                 </p>
                 <p className="mt-1.5 leading-relaxed">
-                  {site.address.street}
+                  {siteConfig.address.street}
                   <br />
                   {addressLine}
                 </p>
                 <a
-                  href={site.mapUrl}
+                  href={siteConfig.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-2 inline-flex items-center gap-1.5 text-gold-light underline decoration-gold/50 underline-offset-4 hover:decoration-gold-light"
@@ -89,14 +118,20 @@ export function Footer({ locale }: { locale: Locale }) {
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/60">
                   {t.contact.emailLabel}
                 </p>
-                <a className="mt-1.5 block hover:text-gold-light" href={`mailto:${site.email}`}>
-                  {site.email}
+                <a
+                  className="mt-1.5 block hover:text-gold-light"
+                  href={`mailto:${siteConfig.email}`}
+                >
+                  {siteConfig.email}
                 </a>
                 <p className="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-white/60">
                   {t.contact.phoneLabel}
                 </p>
-                <a className="mt-1.5 block hover:text-gold-light" href={`tel:${site.phone}`}>
-                  {site.phone}
+                <a
+                  className="mt-1.5 block hover:text-gold-light"
+                  href={`tel:${siteConfig.phone.href}`}
+                >
+                  {siteConfig.phone.display}
                 </a>
               </div>
               <div>
@@ -117,4 +152,3 @@ export function Footer({ locale }: { locale: Locale }) {
     </footer>
   );
 }
-
