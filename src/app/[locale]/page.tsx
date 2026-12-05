@@ -40,6 +40,7 @@ export async function generateMetadata({
 export default async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  const t = getContent(locale);
 
   return (
     <>

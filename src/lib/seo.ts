@@ -41,7 +41,7 @@ export function buildMetadata({
   title,
   description,
   path = "",
-  image = siteConfig.seo.ogImage,
+  image,
   imageAlt,
   type = "website",
   keywords,
@@ -52,7 +52,9 @@ export function buildMetadata({
   const enPath = absoluteUrl(localizedPath("en", path));
   const svPath = absoluteUrl(localizedPath("sv", path));
   const shouldNoIndex = noIndex ?? !siteConfig.indexable;
-  const socialImage = absoluteUrl(image);
+  const socialImage = absoluteUrl(
+    image ?? (locale === "sv" ? siteConfig.seo.ogImageSv : siteConfig.seo.ogImage),
+  );
 
   return {
     metadataBase: new URL(siteConfig.url),

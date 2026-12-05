@@ -91,6 +91,7 @@ export const siteConfig = {
     defaultDescription:
       "MYFASSET is a Swedish software company in Halmstad building SaaS platforms, web applications and mobile apps for growing businesses across Sweden.",
     ogImage: "/og-en.png",
+    ogImageSv: "/og-sv.png",
     ogImageWidth: 1200,
     ogImageHeight: 630,
   },
