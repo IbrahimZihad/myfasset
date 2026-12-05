@@ -32,6 +32,7 @@ export interface ServicePageCopy {
   outcomesTitle: string;
   faqTitle: string;
   relatedTitle: string;
+  relatedCta: string;
   ctaTitle: string;
   ctaText: string;
   ctaButton: string;
@@ -586,6 +587,7 @@ export const servicePageCopy: Record<Locale, ServicePageCopy> = {
     outcomesTitle: "What you get",
     faqTitle: "Common questions",
     relatedTitle: "Related services",
+    relatedCta: "View service",
     ctaTitle: "Not sure which service fits?",
     ctaText:
       "Tell us what you are trying to solve. We will recommend the smallest useful next step — even if that is not a full build.",
