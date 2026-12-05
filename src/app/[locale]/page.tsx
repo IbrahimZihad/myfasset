@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
 import { Hero } from "@/components/Hero";
+import { JsonLd } from "@/components/JsonLd";
 import { LocationsPreview } from "@/components/LocationsPreview";
 import { Principles } from "@/components/Principles";
 import { Process } from "@/components/Process";
@@ -12,6 +13,7 @@ import { Strengths } from "@/components/Strengths";
 import { TechStack } from "@/components/TechStack";
 import { WhyUs } from "@/components/WhyUs";
 import { getContent, isLocale } from "@/lib/i18n";
+import { webPageSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 interface HomePageProps {
@@ -52,6 +54,14 @@ export default async function HomePage({ params }: HomePageProps) {
       <TechStack locale={locale} />
       <LocationsPreview locale={locale} />
       <Contact locale={locale} />
+      <JsonLd
+        data={webPageSchema({
+          locale,
+          path: `/${locale}`,
+          title: t.meta.title,
+          description: t.meta.description,
+        })}
+      />
     </>
   );
 }

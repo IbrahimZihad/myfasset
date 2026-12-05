@@ -7,9 +7,11 @@ import { revealDelay } from "@/lib/utils";
 export function Contact({
   locale,
   showHeading = true,
+  formHeadingLevel = 3,
 }: {
   locale: Locale;
   showHeading?: boolean;
+  formHeadingLevel?: 2 | 3;
 }) {
   const t = getContent(locale);
   const addressLine = `${siteConfig.address.postalCode} ${siteConfig.address.city}, ${t.contact.addressCountry}`;
@@ -124,6 +126,7 @@ export function Contact({
               copy={t.contact.form}
               note={t.contact.formNote}
               email={siteConfig.email}
+              headingLevel={formHeadingLevel}
             />
           </div>
         </div>

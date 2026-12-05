@@ -25,10 +25,12 @@ export function ContactForm({
   copy,
   note,
   email,
+  headingLevel = 3,
 }: {
   copy: FormCopy;
   note: string;
   email: string;
+  headingLevel?: 2 | 3;
 }) {
   const [values, setValues] = useState<FormValues>(initialValues);
   const [errors, setErrors] = useState<FormErrors>({});
@@ -46,6 +48,7 @@ export function ContactForm({
   const emailId = `${baseId}-email`;
   const messageId = `${baseId}-message`;
   const requiredId = `${baseId}-required`;
+  const Heading = headingLevel === 2 ? "h2" : "h3";
 
   useEffect(() => {
     return () => {
@@ -121,13 +124,13 @@ export function ContactForm({
             <path d="m5 12.5 4.5 4.5L19 7.5" />
           </svg>
         </div>
-        <h3
+        <Heading
           ref={successRef}
           tabIndex={-1}
           className="mt-6 font-display text-2xl font-extrabold text-heading"
         >
           {copy.successTitle}
-        </h3>
+        </Heading>
         <p className="mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-base">
           {copy.successText}
         </p>
@@ -149,9 +152,9 @@ export function ContactForm({
         aria-hidden="true"
         className="absolute inset-y-0 left-0 w-1 bg-gold"
       />
-      <h3 className="font-display text-xl font-bold text-heading sm:text-2xl">
+      <Heading className="font-display text-xl font-bold text-heading sm:text-2xl">
         {copy.formTitle}
-      </h3>
+      </Heading>
       <p id={requiredId} className="mt-2 text-sm text-muted">
         {copy.requiredHint}
       </p>

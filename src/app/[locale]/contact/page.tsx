@@ -70,7 +70,11 @@ export default async function ContactRoute({ params }: ContactPageProps) {
         }}
       />
 
-      <Contact locale={locale} showHeading={false} />
+      <Contact
+        locale={locale}
+        showHeading={false}
+        formHeadingLevel={2}
+      />
 
       <section className="section-pad pt-0">
         <div className="container-page grid gap-5 md:grid-cols-2">
