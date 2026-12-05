@@ -115,7 +115,7 @@ export const content: Record<Locale, SiteContent> = {
     hero: {
       kicker: "Software development company · Halmstad, Sweden",
       titleTop: "MYFASSET builds",
-      titleBottom: "software that ships.",
+      titleBottom: "SaaS, web and mobile software.",
       subheading:
         "SaaS platforms, web applications and mobile apps for Swedish businesses — designed, built and run by one senior team in Halmstad.",
       primaryCta: "Explore our services",
@@ -318,7 +318,7 @@ export const content: Record<Locale, SiteContent> = {
       phoneLabel: "Phone",
       mapLabel: "Open in Google Maps",
       formNote:
-        "This form is ready to connect to your email or form service before launch.",
+        "Prefer email or phone? Use the contact details on this page — both reach the same small team.",
       form: {
         formTitle: "Send a message",
         nameLabel: "Name",
@@ -330,9 +330,9 @@ export const content: Record<Locale, SiteContent> = {
           "Tell us what you are building, what is not working today and what a good outcome looks like.",
         submit: "Send message",
         sending: "Sending…",
-        successTitle: "Thanks for reaching out.",
+        successTitle: "Your message is ready.",
         successText:
-          "Your message has been received. We will reply with next steps as soon as we can.",
+          "Your email app should have opened with the message ready to send. Send it from there and we will reply with clear next steps.",
         sendAnother: "Send another message",
         requiredHint: "All fields are required.",
         errors: {
@@ -348,9 +348,7 @@ export const content: Record<Locale, SiteContent> = {
       servicesLabel: "Services",
       contactLabel: "Contact",
       addressLabel: "Address",
-      copyright: "© 2026 Myfasset AB",
-      location: "Halmstad, Sweden",
-      legalLine: "Registered in Sweden · Org. 559314-7407",
+      registeredLabel: "Registered in Sweden",
     },
   },
 
@@ -404,7 +402,7 @@ export const content: Record<Locale, SiteContent> = {
     hero: {
       kicker: "Mjukvaruutvecklingsföretag · Halmstad, Sverige",
       titleTop: "MYFASSET bygger",
-      titleBottom: "mjukvara som levererar.",
+      titleBottom: "SaaS, webb och mobil mjukvara.",
       subheading:
         "SaaS-plattformar, webbapplikationer och mobilappar för svenska företag — designade, byggda och drivna av ett senior team i Halmstad.",
       primaryCta: "Utforska våra tjänster",
@@ -607,7 +605,7 @@ export const content: Record<Locale, SiteContent> = {
       phoneLabel: "Telefon",
       mapLabel: "Öppna i Google Maps",
       formNote:
-        "Formuläret är redo att kopplas till din e-post- eller formulärtjänst före lansering.",
+        "Föredrar du e-post eller telefon? Använd kontaktuppgifterna på sidan — båda når samma lilla team.",
       form: {
         formTitle: "Skicka ett meddelande",
         nameLabel: "Namn",
@@ -619,9 +617,9 @@ export const content: Record<Locale, SiteContent> = {
           "Berätta vad du bygger, vad som inte fungerar i dag och hur ett bra resultat ser ut.",
         submit: "Skicka meddelande",
         sending: "Skickar…",
-        successTitle: "Tack för ditt meddelande.",
+        successTitle: "Ditt meddelande är klart.",
         successText:
-          "Vi har tagit emot ditt meddelande och återkommer med nästa steg så snart vi kan.",
+          "Ditt e-postprogram bör ha öppnats med meddelandet klart att skicka. Skicka det därifrån så återkommer vi med tydliga nästa steg.",
         sendAnother: "Skicka ett till meddelande",
         requiredHint: "Alla fält är obligatoriska.",
         errors: {
@@ -637,9 +635,7 @@ export const content: Record<Locale, SiteContent> = {
       servicesLabel: "Tjänster",
       contactLabel: "Kontakt",
       addressLabel: "Adress",
-      copyright: "© 2026 Myfasset AB",
-      location: "Halmstad, Sverige",
-      legalLine: "Registrerat i Sverige · Org.nr 559314-7407",
+      registeredLabel: "Registrerat i Sverige",
     },
   },
 };

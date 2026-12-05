@@ -166,7 +166,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
                     {item.intro}
                   </p>
                   <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-gold-ink">
-                    {copy.overviewTitle}
+                    {copy.relatedCta}
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 24 24"

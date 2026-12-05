@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
-import { content } from "@/data/content";
+import { siteConfig } from "@/data/siteConfig";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "MYFASSET",
-    short_name: "MYFASSET",
-    description: content.en.meta.description,
+    name: `${siteConfig.name} — ${siteConfig.legalName}`,
+    short_name: siteConfig.name,
+    description: siteConfig.seo.defaultDescription,
     start_url: "/en",
     scope: "/",
     display: "standalone",

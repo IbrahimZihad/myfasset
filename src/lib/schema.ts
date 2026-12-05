@@ -24,7 +24,7 @@ const knowsAbout = [
 export function organizationSchema(locale: Locale) {
   return {
     "@context": "https://schema.org",
-    "@type": ["Organization", "ProfessionalService"],
+    "@type": ["Organization", "ProfessionalService", "LocalBusiness"],
     "@id": `${siteConfig.url}/#organization`,
     name: siteConfig.name,
     legalName: siteConfig.legalName,
@@ -62,10 +62,12 @@ export function organizationSchema(locale: Locale) {
       addressCountry: siteConfig.address.countryCode,
     },
     areaServed: [
-      ...siteConfig.areaServed.map((name) => ({
-        "@type": "City",
-        name,
-      })),
+      ...siteConfig.areaServed
+        .filter((name) => name !== "Sweden")
+        .map((name) => ({
+          "@type": "City",
+          name,
+        })),
       {
         "@type": "Country",
         name: "Sweden",

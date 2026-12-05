@@ -109,7 +109,7 @@ const enServices: ServiceContent[] = [
     name: "Web application development",
     metaTitle: "Web Application Development | MYFASSET",
     metaDescription:
-      "MYFASSET builds secure, modern web applications for Swedish businesses — custom portals, dashboards and internal tools that simplify daily work.",
+      "MYFASSET builds secure, modern web applications for Swedish businesses — custom portals, dashboards and internal tools that simplify everyday work.",
     kicker: "Service · Web applications",
     title: "Web applications that simplify daily work",
     intro:

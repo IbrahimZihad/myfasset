@@ -30,7 +30,8 @@ export function Footer({ locale }: { locale: Locale }) {
             <p className="mt-5 text-sm text-white/65">
               {siteConfig.legalName}
               <br />
-              {t.footer.legalLine}
+              {t.footer.registeredLabel} · Org.{" "}
+              {siteConfig.organisationNumber}
             </p>
           </div>
 
@@ -145,8 +146,12 @@ export function Footer({ locale }: { locale: Locale }) {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
-          <p>{t.footer.copyright}</p>
-          <p>{t.footer.location}</p>
+          <p>
+            © {new Date().getFullYear()} {siteConfig.legalName}
+          </p>
+          <p>
+            {siteConfig.address.city}, {t.contact.addressCountry}
+          </p>
         </div>
       </div>
     </footer>

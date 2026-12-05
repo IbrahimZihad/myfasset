@@ -80,7 +80,7 @@ export function Hero({ locale }: { locale: Locale }) {
         <div className="max-w-3xl">
           <p className="kicker text-gold-light">{t.hero.kicker}</p>
           <h1 className="mt-5 font-display text-[clamp(2.65rem,7.2vw,5rem)] font-extrabold leading-[0.98] tracking-[-0.045em] text-white">
-            {t.hero.titleTop}
+            {t.hero.titleTop}{" "}
             <br />
             {t.hero.titleBottom}
           </h1>

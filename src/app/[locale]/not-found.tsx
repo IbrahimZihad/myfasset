@@ -43,7 +43,7 @@ export default function NotFound() {
               {copy.home}
             </Link>
             <Link
-              href={`/${locale}#contact`}
+              href={`/${locale}/contact`}
               className="btn border border-line bg-surface text-heading hover:border-gold"
             >
               {copy.contact}

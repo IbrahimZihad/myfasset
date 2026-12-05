@@ -24,9 +24,11 @@ function validate(values: FormValues, copy: FormCopy): FormErrors {
 export function ContactForm({
   copy,
   note,
+  email,
 }: {
   copy: FormCopy;
   note: string;
+  email: string;
 }) {
   const [values, setValues] = useState<FormValues>(initialValues);
   const [errors, setErrors] = useState<FormErrors>({});
@@ -84,6 +86,11 @@ export function ContactForm({
     }
 
     setStatus("sending");
+    const subject = encodeURIComponent(copy.formTitle);
+    const body = encodeURIComponent(
+      `${values.message.trim()}\n\n— ${values.name.trim()}\n${values.email.trim()}`,
+    );
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
     timerRef.current = setTimeout(() => setStatus("success"), 650);
   }
 

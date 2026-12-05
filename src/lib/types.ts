@@ -182,8 +182,6 @@ export interface SiteContent {
     servicesLabel: string;
     contactLabel: string;
     addressLabel: string;
-    copyright: string;
-    location: string;
-    legalLine: string;
+    registeredLabel: string;
   };
 }

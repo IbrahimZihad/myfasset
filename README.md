@@ -1,35 +1,31 @@
-# myfasset website
+# MYFASSET website
 
-Bilingual (English / Swedish) marketing website for **myfasset**, a Swedish SaaS
-company in Halmstad. Built with Next.js App Router, TypeScript and Tailwind CSS,
-based on the supplied company booklet.
+Bilingual (English / Swedish) marketing site for **MYFASSET**, the brand of
+**Myfasset AB** — a Swedish software company in Halmstad building SaaS
+platforms, web applications and mobile apps.
 
-The site ships with **placeholder contact details and leadership bio** where real
-company information was not provided. No clients, awards, statistics or
-testimonials have been invented. See
-[Replacing placeholders](#replacing-placeholders).
+Built with Next.js App Router, TypeScript and Tailwind CSS. The site is fully
+static, ships its own fonts and is designed to be deployed on Vercel, Render or
+any Node.js host.
 
 ---
 
 ## Tech stack
 
-| Layer      | Choice                                        |
-| ---------- | --------------------------------------------- |
-| Framework  | Next.js `16.4.6` (App Router, Turbopack)      |
-| UI         | React `19.3.1`, TypeScript `5.9.3`             |
-| Styling    | Tailwind CSS `4.3.5`                          |
-| Fonts      | Self-hosted Inter (body) + Manrope (display)  |
-| Rendering  | Fully static (`generateStaticParams` + SSG)   |
-| Deployment | Vercel (or any Node.js / static host)         |
-
-Fonts are stored in `src/fonts` and loaded with `next/font/local`, so builds do
-not depend on Google Fonts at runtime.
+| Layer      | Choice                                       |
+| ---------- | -------------------------------------------- |
+| Framework  | Next.js `16.4.6` (App Router)                |
+| UI         | React `19.3.1`, TypeScript `5.9.3`           |
+| Styling    | Tailwind CSS `4.3.5`                         |
+| Fonts      | Self-hosted Inter + Manrope (`next/font`)    |
+| Rendering  | Static generation with `generateStaticParams` |
+| Images     | `next/image` with explicit dimensions        |
 
 ---
 
 ## Requirements
 
-- Node.js **20.9+** (`.nvmrc` is included)
+- Node.js **20.9+**
 - npm 10+
 
 ## Getting started
@@ -43,288 +39,187 @@ Open <http://localhost:3000>. The root URL redirects to `/en`.
 
 ### Scripts
 
-| Command           | Purpose                                |
-| ----------------- | -------------------------------------- |
-| `npm run dev`     | Start the development server           |
-| `npm run build`   | Create an optimized production build   |
-| `npm run start`   | Serve the production build             |
-| `npm run typecheck` | Run TypeScript without emitting     |
-
-Production check:
-
-```bash
-npm run build
-npm run start
-```
+| Command             | Purpose                              |
+| ------------------- | ------------------------------------ |
+| `npm run dev`       | Start the development server         |
+| `npm run build`     | Create an optimized production build |
+| `npm run start`     | Serve the production build           |
+| `npm run typecheck` | Run TypeScript without emitting      |
 
 ---
 
 ## Routes
 
-| Route                              | Content                          |
-| ---------------------------------- | -------------------------------- |
-| `/`                                | Redirects to `/en`               |
-| `/en`, `/sv`                       | Localized one-page home          |
-| `/en/products/saloon-sweden` etc.  | 308 redirect to the live product |
-| `/sv/products/my-sweet-desserts`   | 308 redirect to the live product |
-| `/sitemap.xml`, `/robots.txt`      | Generated SEO routes             |
-| `/manifest.webmanifest`            | Web app manifest                 |
+| Route                              | Content                                      |
+| ---------------------------------- | -------------------------------------------- |
+| `/`                                | 308 redirect to `/en`                        |
+| `/en`, `/sv`                       | Localized home page                          |
+| `/[locale]/services`               | Service index                                |
+| `/[locale]/services/[slug]`        | SaaS, web, mobile and custom software pages  |
+| `/[locale]/products`               | Product portfolio                            |
+| `/[locale]/locations`              | Location index                               |
+| `/[locale]/locations/[slug]`       | Halmstad, Gothenburg, Malmö, Stockholm       |
+| `/[locale]/about`                  | Company and legal identity                   |
+| `/[locale]/contact`                | Contact details and message form             |
+| `/[locale]/products/[slug]`        | 308 redirect to the live product site        |
+| `/sitemap.xml`, `/robots.txt`      | Generated from the configured site URL       |
+| `/manifest.webmanifest`            | Web app manifest                             |
 
-Product cards link directly to the live sites in a new tab. The
-`/[locale]/products/[slug]` routes remain as permanent redirects so old links
-keep working. Unknown product slugs and unknown locales return the localized
-404 page.
-
----
-
-## Editing content
-
-**All copy lives in one file:** `src/data/content.ts`.
-
-It contains:
-
-- `site` — company name, URL, address, email, phone, logo, CEO photo
-- `content.en` / `content.sv` — every string on the site:
-  - meta titles / descriptions / OG images
-  - navigation labels, header CTA
-  - hero, about, strengths, principles, products intro
-  - process, why-us, tech stack, leadership, contact, footer
-  - products (2 entries per locale, each with a live URL)
-  - contact form copy
-
-Update both `en` and `sv` when changing shared content. The TypeScript types in
-`src/lib/types.ts` will flag missing fields at build time.
-
-### Navigation and section anchors
-
-Nav items link to section IDs on the home page (`#about`, `#strengths`,
-`#products`, `#process`, `#leadership`, `#contact`). If you rename a section,
-update the corresponding `id` in its component and the nav entries.
+All standalone pages use descriptive lowercase hyphenated slugs. Navigation
+links to real routes; there are no hash-based page links.
 
 ---
 
-## Replacing placeholders
+## Content architecture
 
-Search the project for `[` and for `Placeholder`:
+| File                         | Responsibility                                                        |
+| ---------------------------- | --------------------------------------------------------------------- |
+| `src/data/siteConfig.ts`     | Brand, legal name, org number, NAP, email, phone, address, socials, indexing |
+| `src/data/content.ts`        | Home page copy, navigation, products, form labels, shared UI copy     |
+| `src/data/services.ts`       | Four service pages in EN/SV, index copy, page labels, FAQs            |
+| `src/data/locations.ts`      | Four location pages in EN/SV, index copy, page labels, FAQs           |
+| `src/data/pages.ts`          | About, contact and products page copy in EN/SV                        |
+| `src/lib/seo.ts`             | Per-route metadata, canonical URLs, hreflang, OG/Twitter, robots      |
+| `src/lib/schema.ts`          | Organization, WebSite, WebPage, Breadcrumb, Service and FAQ JSON-LD   |
+| `src/lib/types.ts`           | Shared content types                                                  |
+
+Update English and Swedish together. Missing fields fail `npm run typecheck`.
+
+### Single source of truth for NAP
+
+Company details live **only** in `src/data/siteConfig.ts`. Header, footer,
+contact page, About page and JSON-LD read from it. Do not duplicate the email,
+phone or address in components.
+
+Current public details:
+
+```text
+Myfasset AB
+Organisation number: 559314-7407
+Founded: 2021-02-02
+Nyvången 16A, LGH 1102
+302 57 Halmstad, Sweden
+info@myfasset.se
++46 70 007 93 77
+```
+
+> **Before launch:** confirm the street address with Bolagsverket. The business
+> card and Bolagsfakta show `Nyvången 16A, LGH 1102`; the LEI record shows
+> `Nyvången 7 LGH 1109`. Use the registered address consistently everywhere.
+
+---
+
+## SEO and indexing
+
+Every route defines its own title (under 60 characters), description
+(145–155 characters), self-canonical, hreflang alternates and Open Graph /
+Twitter tags through `buildMetadata()` in `src/lib/seo.ts`.
+
+- Canonical host is always **non-www**.
+- Production redirects `www.myfasset.se/*` to `myfasset.se/*`.
+- The sitemap includes every canonical, indexable route and nothing else.
+- Legacy product detail routes are redirects and are excluded from the sitemap.
+
+### Staging protection
+
+Set `NEXT_PUBLIC_SITE_URL` (or `SITE_URL`) to the deployed host. Hosts matching
+`*.onrender.com`, `*.vercel.app`, `*.netlify.app`, `localhost`, `127.0.0.1` or
+`*.local` automatically get:
+
+- `noindex, nofollow, noarchive` metadata
+- `X-Robots-Tag: noindex, nofollow, noarchive` response header
+- an empty `sitemap.xml`
+- a `robots.txt` that disallows everything
+
+Set the paid domain in production and the site switches to `index, follow`
+automatically. No code change is needed.
+
+### Search Console
+
+Add the verification token to the environment:
 
 ```bash
-grep -rn "\[email\]\|\[phone\]\|placeholder" src
+NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=your-token
 ```
 
-### 1. Contact details
+---
 
-In `src/data/content.ts` → `site`:
+## Images
 
-```ts
-email: "[email]",   // replace with the real address
-phone: "[phone]",   // replace with the real number
-```
+Product covers live in `public/products/` as 1200×675 WebP files:
 
-The address is already the supplied one:
+| Product           | Live site                               | Cover                              |
+| ----------------- | --------------------------------------- | ---------------------------------- |
+| Saloon Sweden     | https://saloon-sweden.vercel.app/       | `public/products/saloon-sweden.webp` |
+| My Sweet Desserts | https://my-sweet-desserts.onrender.com/ | `public/products/my-sweet-desserts.webp` |
 
-> Nyvången 16A, LGH 1102, 302 57 Halmstad, Sweden
+`ProductCard` declares explicit `width` and `height`, so the browser reserves
+space before the image loads. Keep new covers at 16:9 and export them as WebP
+or AVIF. Use descriptive alt text that names the product and what the image
+shows.
 
-The Google Maps link is generated from `site.mapUrl`. The form itself is a
-front-end template — see [Contact form](#contact-form).
-
-### 2. Leadership bio
-
-`content.en.leadership.bio` and `content.sv.leadership.bio` are placeholders.
-Replace them with an approved short bio. The portrait
-(`public/ashraful-alam.png`) is the supplied image; do not redraw or replace it
-unless a new photo is provided.
-
-### 3. Products
-
-The site currently lists two live products:
-
-| Product            | Live site                                      | Card image                                  |
-| ------------------ | ---------------------------------------------- | ------------------------------------------- |
-| Saloon Sweden      | https://saloon-sweden.vercel.app/              | `public/products/saloon-sweden.jpg`         |
-| My Sweet Desserts  | https://my-sweet-desserts.onrender.com/        | `public/products/my-sweet-desserts.jpg`     |
-
-Each entry in `content.en.products` / `content.sv.products` has:
-
-- `slug` — used only by the legacy redirect route
-- `name`, `tagline`, `status` (`live` / `beta` / `coming-soon`)
-- `cover`, `coverAlt` — the card image and its alt text
-- `tags`
-- `url` — the live site opened by the card (new tab)
-
-The cards are `16:9` and use `object-cover`, so use a wide screenshot or hero
-image (roughly 1200×675 or larger). Replace a product by editing both locale
-entries and swapping the image; the redirect updates automatically. To add a
-product, add it to both arrays. To remove one, delete it from both arrays.
-
-If a product should open an internal page instead of an external site, change
-the card link and remove the redirect in
-`src/app/[locale]/products/[slug]/page.tsx`.
-
-### 4. Site URL
-
-Canonical URLs, Open Graph URLs, the sitemap and JSON-LD use
-`NEXT_PUBLIC_SITE_URL`:
-
-```bash
-# .env.local
-NEXT_PUBLIC_SITE_URL=https://myfasset.se
-```
-
-The fallback is `https://myfasset.se`. Set the real production domain before
-deploying.
-
-### 5. Open Graph images
-
-`public/og-en.png` and `public/og-sv.png` (1200×630) are generated from the
-booklet design and referenced in `content.*.meta.ogImage`. Regenerate them if
-the company name or tagline changes.
-
-### 6. Favicon and app icons
-
-- `src/app/favicon.ico` (RGBA, derived from the "M" symbol)
-- `src/app/icon.png`, `src/app/apple-icon.png`
-- `public/icon-512.png` (manifest)
-
-Keep these in sync if the logo changes.
+The logo is `public/myfasset-logo.png`. Open Graph images are `public/og-en.png`
+and `public/og-sv.png` (1200×630).
 
 ---
 
 ## Contact form
 
-The form validates name, email and message on the client:
+The form validates name, email and message on the client, announces errors with
+`role="alert"`, focuses the first invalid field and shows a sending state.
 
-- inline, screen-reader-announced errors (`role="alert"`)
-- focus moves to the first invalid field
-- submit button shows a sending state
-- success panel receives focus; "Send another message" returns focus to Name
-
-**It does not send email yet.** The submit handler is a simulated delay ending in
-the success state, and the UI says so ("Template form — connect an email or form
-service before launch."). Before launch, connect one of:
-
-- a Next.js route handler (`src/app/api/contact/route.ts`) using Resend, Postmark,
-  SendGrid or similar
-- a hosted form endpoint (Formspree, Basin, Netlify Forms)
-- a CRM / ticketing integration
-
-Replace the `setTimeout` in `src/components/ContactForm.tsx` with a real
-`fetch`. Keep the existing success and error states, add server-side validation,
-rate limiting and spam protection (e.g. honeypot + provider captcha), and update
-the form note in `content.*.contact.formNote`.
+On valid submit it opens the visitor's email app with a pre-filled message to
+`info@myfasset.se`. This keeps the site static and avoids a third-party form
+processor. If a server-side form service is added later, replace the `mailto:`
+hand-off in `src/components/ContactForm.tsx` and update the success copy in
+`src/data/content.ts`.
 
 ---
 
-## Internationalization
+## Launch checklist
 
-- Locales: `en` (default) and `sv`
-- Routes are prefixed (`/en`, `/sv`); `src/lib/i18n.ts` handles locale checks,
-  path building and language switching
-- The language switcher keeps the current product path when switching
-- `<html lang>` and `hreflang` alternates are set per locale
-- Swedish copy follows the supplied Swedish booklet
+### Code
 
-There is no automatic locale negotiation; `/` always redirects to `/en`. To
-change that, edit the redirect in `next.config.ts`.
+- [ ] `npm run typecheck` passes
+- [ ] `npm run build` passes
+- [ ] No `gmail.com`, `localhost`, staging host or `#` page links remain
+- [ ] `NEXT_PUBLIC_SITE_URL=https://myfasset.se` is set in production
+- [ ] `www` redirects to the non-www canonical host
+- [ ] `robots.txt` allows crawling and references `sitemap.xml`
+- [ ] `sitemap.xml` lists every canonical route
+- [ ] Every route has a unique title, description, canonical and OG image
+- [ ] Contact form and `mailto:` / `tel:` links work on a real phone
 
----
+### Off-page (requires account access)
 
-## Theme and design tokens
+- [ ] Claim and complete the **Google Business Profile** with the exact name,
+      address, phone, website, category and hours
+- [ ] Use the same NAP on **MyBuilder**, **Ratsit**, **Bolagsfakta**, **LEI
+      Lookup**, **Allabolag**, **Hitta.se** and any other directory
+- [ ] Add the Google Business Profile and official social profiles to
+      `siteConfig.registry` / `siteConfig.social` once they exist
+- [ ] Submit `https://myfasset.se/sitemap.xml` in Google Search Console and Bing
+      Webmaster Tools
+- [ ] Create the official LinkedIn company page and link it from the footer
+- [ ] Publish launch posts and case studies for Saloon Sweden and My Sweet
+      Desserts
+- [ ] Ask each product owner and partner for a linked mention
+- [ ] Join relevant Swedish software/startup directories and communities
+- [ ] Monitor backlinks monthly and replace low-quality links with real ones
 
-The palette comes from the booklet and is defined as CSS variables in
-`src/app/globals.css`:
-
-| Token          | Light / dark                          |
-| -------------- | ------------------------------------- |
-| Navy           | `#0A2A66` / dark surface `#061A44`    |
-| Gold accent    | `#C8962A`; light gold `#F3D77A`       |
-| Page           | `#F3F5FA` / `#061A44`                 |
-| Cards          | white 12px radius, thin gold left bar |
-| Body text      | `#1B2540`; muted `#5B6785`            |
-
-Accessible gold text on light backgrounds uses the darker `#8A6512`; decorative
-accents keep `#C8962A`. Dark mode uses lighter gold for text.
-
-The theme toggle stores the choice in `localStorage` under `myfasset-theme`.
-If no choice is stored, the OS `prefers-color-scheme` is used.
-
----
-
-## Accessibility and motion
-
-- Targets WCAG 2.1 AA; axe reports 0 violations on the home page across light,
-  dark, English, Swedish and mobile layouts
-- Product cards are single links with clear names, alt text and a new-tab note
-- Skip link, visible focus styles, semantic landmarks and heading order
-- Keyboard-operable mobile menu and language switcher; Escape closes the menu
-- All images have alt text; decorative graphics are `aria-hidden`
-- Scroll reveals are progressive enhancement: content is visible without
-  JavaScript
-- `prefers-reduced-motion: reduce` disables reveal and transition animations
-- Touch targets are sized for mobile; layout is mobile-first from 360 px
+> Backlinks and directory profiles cannot be created from code. They need
+> account access and ongoing outreach. The on-page foundation is ready; the
+> off-page work is the remaining ranking lever.
 
 ---
 
-## SEO
+## Accessibility and performance
 
-- Per-locale metadata, canonical URLs and `hreflang` (`en`, `sv`, `x-default`)
-- Open Graph + Twitter cards with locale-specific images
-- `Organization` JSON-LD with name, URL, logo, founder, founding date and address
-- Generated `sitemap.xml`, `robots.txt` and web app manifest
-- Security headers in `next.config.ts`
+- Semantic landmarks, one `h1` per page and a skip link
+- Visible focus styles and reduced-motion support
+- Colour themes with system preference detection
+- Self-hosted fonts with `font-display: swap`
+- Explicit image dimensions and `next/image` optimisation
+- Static HTML with no client-side data fetching
 
-Update `NEXT_PUBLIC_SITE_URL`, social handles (if added) and the organization
-details in `src/app/[locale]/layout.tsx` before launch.
-
----
-
-## Deploying to Vercel
-
-1. Push the repository to GitHub/GitLab/Bitbucket.
-2. In Vercel, **Add New → Project** and import the repository.
-3. Framework preset: **Next.js** (auto-detected). Build command `npm run build`,
-   output is handled automatically.
-4. Add an environment variable for Production (and Preview if desired):
-
-   ```text
-   NEXT_PUBLIC_SITE_URL=https://myfasset.se
-   ```
-
-5. Deploy, then add the custom domain under **Settings → Domains**.
-6. Verify after deployment:
-   - `/` redirects to `/en`
-   - `/en` and `/sv` load with the correct `lang`
-   - `/sitemap.xml` and `/robots.txt` use the production domain
-   - both product cards open their live sites in a new tab
-   - `/en/products/saloon-sweden` and `/sv/products/my-sweet-desserts` redirect
-     to the matching live site
-   - unknown product slugs return 404
-   - the contact form is either connected or clearly still labelled as a template
-
-Any Node.js host works as well (`npm run build` + `npm run start`). The site is
-fully static, so it can also be exported if that is preferred.
-
----
-
-## Verification
-
-Checks performed on the production build:
-
-- `npm run build`, `npm run typecheck`: pass
-- Lighthouse (mobile, simulated throttling): **Performance 97,
-  Accessibility 100, Best Practices 100, SEO 100**; desktop 100 across all four
-  categories
-- axe WCAG 2.1 AA: 0 violations on the home page in EN/SV, light/dark and mobile
-- Product cards link to the correct live URLs with `target="_blank"` and
-  `rel="noopener noreferrer"`; legacy product URLs return `308` to the live sites
-- No horizontal overflow at 360, 390, 768, 1024, 1280 and 1440 px
-- Keyboard: skip link, mobile menu (focus trap/Escape), theme toggle, language
-  switch and form validation verified
-
----
-
-## Source material
-
-The supplied reference documents live in `DOCUMENTs/`:
-`myfasset-company-booklet.pdf`, `myfasset-foretagsbroschyr-sv.pdf` and the
-business-card PDFs. They are design and copy references and are not served by
-the site.
+Run Lighthouse and axe against the production build before launch.

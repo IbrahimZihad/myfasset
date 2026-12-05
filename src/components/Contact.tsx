@@ -4,32 +4,40 @@ import { siteConfig } from "@/data/siteConfig";
 import { getContent, type Locale } from "@/lib/i18n";
 import { revealDelay } from "@/lib/utils";
 
-export function Contact({ locale }: { locale: Locale }) {
+export function Contact({
+  locale,
+  showHeading = true,
+}: {
+  locale: Locale;
+  showHeading?: boolean;
+}) {
   const t = getContent(locale);
   const addressLine = `${siteConfig.address.postalCode} ${siteConfig.address.city}, ${t.contact.addressCountry}`;
 
   return (
     <section
       id="contact"
-      aria-labelledby="contact-title"
+      aria-labelledby={showHeading ? "contact-title" : undefined}
       className="section-pad scroll-mt-24 bg-surface"
     >
       <div className="container-page">
         <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
           <div>
-            <div data-reveal>
-              <SectionHeading
-                id="contact-title"
-                kicker={t.contact.kicker}
-                title={t.contact.title}
-                intro={t.contact.intro}
-              />
-            </div>
+            {showHeading ? (
+              <div data-reveal>
+                <SectionHeading
+                  id="contact-title"
+                  kicker={t.contact.kicker}
+                  title={t.contact.title}
+                  intro={t.contact.intro}
+                />
+              </div>
+            ) : null}
 
             <div
               className="relative mt-8 overflow-hidden rounded-xl bg-navy p-6 text-white sm:p-8"
               data-reveal
-              style={revealDelay(1)}
+              style={revealDelay(showHeading ? 1 : 0)}
             >
               <span
                 aria-hidden="true"
@@ -112,7 +120,11 @@ export function Contact({ locale }: { locale: Locale }) {
           </div>
 
           <div data-reveal style={revealDelay(2)}>
-            <ContactForm copy={t.contact.form} note={t.contact.formNote} />
+            <ContactForm
+              copy={t.contact.form}
+              note={t.contact.formNote}
+              email={siteConfig.email}
+            />
           </div>
         </div>
       </div>

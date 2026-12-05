@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { site } from "@/data/content";
+import { siteConfig } from "@/data/siteConfig";
 import { cn } from "@/lib/utils";
 
 interface LogoProps {
@@ -23,10 +23,10 @@ export function Logo({
       )}
     >
       <Image
-        src={site.logo}
+        src={siteConfig.logo}
         alt={alt}
-        width={320}
-        height={169}
+        width={siteConfig.logoWidth}
+        height={siteConfig.logoHeight}
         priority={priority}
         className={cn(imageClassName)}
       />
