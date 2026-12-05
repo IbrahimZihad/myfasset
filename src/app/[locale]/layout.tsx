@@ -4,14 +4,11 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import { site } from "@/data/content";
-import {
-  getContent,
-  isLocale,
-  locales,
-  type Locale,
-} from "@/lib/i18n";
+import { siteConfig } from "@/data/siteConfig";
+import { getContent, isLocale, locales, type Locale } from "@/lib/i18n";
+import { organizationSchema, websiteSchema } from "@/lib/schema";
 import "../globals.css";
 
 const inter = localFont({
@@ -46,21 +43,13 @@ export async function generateMetadata({
 }: LocaleLayoutProps): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const t = getContent(locale);
-  const path = `/${locale}`;
 
   return {
-    metadataBase: new URL(site.url),
-    title: {
-      default: t.meta.title,
-      template: "%s · MYFASSET",
-    },
-    description: t.meta.description,
-    keywords: t.meta.keywords,
-    applicationName: "MYFASSET",
-    authors: [{ name: "MYFASSET" }],
-    creator: "MYFASSET",
-    publisher: "MYFASSET",
+    metadataBase: new URL(siteConfig.url),
+    applicationName: siteConfig.name,
+    authors: [{ name: siteConfig.legalName, url: siteConfig.url }],
+    creator: siteConfig.legalName,
+    publisher: siteConfig.legalName,
     category: "technology",
     referrer: "origin-when-cross-origin",
     formatDetection: {
@@ -68,48 +57,34 @@ export async function generateMetadata({
       address: false,
       telephone: false,
     },
-    alternates: {
-      canonical: path,
-      languages: {
-        en: "/en",
-        sv: "/sv",
-        "x-default": "/en",
-      },
-    },
     manifest: "/manifest.webmanifest",
-    openGraph: {
-      type: "website",
-      url: path,
-      siteName: "MYFASSET",
-      locale: locale === "sv" ? "sv_SE" : "en_US",
-      title: t.meta.ogTitle,
-      description: t.meta.description,
-      images: [
-        {
-          url: t.meta.ogImage,
-          width: 1200,
-          height: 630,
-          alt: t.meta.ogAlt,
+    verification: siteConfig.verification.google
+      ? { google: siteConfig.verification.google }
+      : undefined,
+    robots: siteConfig.indexable
+      ? {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-video-preview": -1,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+          },
+        }
+      : {
+          index: false,
+          follow: false,
+          nocache: true,
+          googleBot: {
+            index: false,
+            follow: false,
+            "max-image-preview": "none",
+            "max-snippet": 0,
+            "max-video-preview": 0,
+          },
         },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t.meta.ogTitle,
-      description: t.meta.description,
-      images: [t.meta.ogImage],
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-    },
   };
 }
 
@@ -144,79 +119,6 @@ export default async function LocaleLayout({
   if (!isLocale(locale)) notFound();
   const t = getContent(locale as Locale);
 
-  const organization = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${site.url}/#organization`,
-    name: "MYFASSET",
-    url: site.url,
-    logo: {
-      "@type": "ImageObject",
-      url: `${site.url}${site.logo}`,
-      width: 1100,
-      height: 581,
-    },
-    foundingDate: site.founded,
-    email: site.email,
-    telephone: site.phone,
-    slogan: locale === "sv"
-      ? "Digitala lösningar för en smartare framtid"
-      : "Digital solutions for a smarter future",
-    founder: {
-      "@type": "Person",
-      "@id": `${site.url}/#founder`,
-      name: t.leadership.name,
-      jobTitle: t.leadership.role,
-      email: site.email,
-      telephone: site.phone,
-      image: `${site.url}${site.ceoPhoto}`,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: site.address.city,
-        addressCountry: site.address.countryCode,
-      },
-    },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: site.address.street,
-      postalCode: site.address.postalCode,
-      addressLocality: site.address.city,
-      addressCountry: site.address.countryCode,
-    },
-    areaServed: {
-      "@type": "Country",
-      name: "Sweden",
-    },
-    knowsAbout: [
-      "SaaS",
-      "Software development",
-      "Cloud software",
-      "Product design",
-    ],
-  };
-
-  const website = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": `${site.url}/#website`,
-    url: site.url,
-    name: "MYFASSET",
-    inLanguage: ["en", "sv"],
-    publisher: { "@id": `${site.url}/#organization` },
-  };
-
-  const webPage = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": `${site.url}/${locale}#webpage`,
-    url: `${site.url}/${locale}`,
-    name: t.meta.title,
-    description: t.meta.description,
-    inLanguage: locale === "sv" ? "sv-SE" : "en-US",
-    isPartOf: { "@id": `${site.url}/#website` },
-    about: { "@id": `${site.url}/#organization` },
-  };
-
   return (
     <html
       lang={locale}
@@ -239,6 +141,7 @@ export default async function LocaleLayout({
           locale={locale}
           nav={t.nav}
           cta={t.header.cta}
+          phoneLabel={t.header.phoneLabel}
           homeLabel={t.common.home}
           logoAlt={t.common.logoAlt}
           labels={{
@@ -259,12 +162,7 @@ export default async function LocaleLayout({
         <Footer locale={locale} />
         <ScrollReveal />
 
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify([organization, website, webPage]),
-          }}
-        />
+        <JsonLd data={[organizationSchema(locale), websiteSchema()]} />
       </body>
     </html>
   );

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { siteConfig } from "@/data/siteConfig";
 import type { Locale } from "@/lib/i18n";
 import type { NavItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -14,6 +15,7 @@ interface HeaderProps {
   locale: Locale;
   nav: NavItem[];
   cta: string;
+  phoneLabel: string;
   homeLabel: string;
   logoAlt: string;
   labels: {
@@ -31,6 +33,7 @@ export function Header({
   locale,
   nav,
   cta,
+  phoneLabel,
   homeLabel,
   logoAlt,
   labels,
@@ -105,8 +108,27 @@ export function Header({
               />
             </div>
             <ThemeToggle label={labels.toggleTheme} />
+            <a
+              href={`tel:${siteConfig.phone.href}`}
+              className="hidden items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold text-ink transition-colors hover:text-gold-ink xl:inline-flex"
+              aria-label={`${phoneLabel}: ${siteConfig.phone.display}`}
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4 text-gold"
+              >
+                <path d="M6.5 3.5h3l1.5 4-2 1.5a14 14 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" />
+              </svg>
+              {siteConfig.phone.display}
+            </a>
             <Link
-              href={`/${locale}#contact`}
+              href={`/${locale}/contact`}
               className="btn btn-primary hidden min-h-10 rounded-lg px-4 py-2 md:inline-flex"
             >
               {cta}
@@ -175,20 +197,36 @@ export function Header({
               {item.label}
             </Link>
           ))}
-          <div className="mt-5 flex items-center justify-between gap-4">
-            <LanguageSwitcher
-              locale={locale}
-              label={labels.language}
-              toEn={labels.switchToEn}
-              toSv={labels.switchToSv}
-            />
-            <Link
-              href={`/${locale}#contact`}
-              onClick={() => setOpen(false)}
-              className="btn btn-primary"
-            >
-              {cta}
-            </Link>
+          <div className="mt-5 space-y-4">
+            <div className="flex flex-col gap-2 text-sm font-semibold">
+              <a
+                href={`tel:${siteConfig.phone.href}`}
+                className="text-heading hover:text-gold-ink"
+              >
+                {siteConfig.phone.display}
+              </a>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="text-muted hover:text-gold-ink"
+              >
+                {siteConfig.email}
+              </a>
+            </div>
+            <div className="flex items-center justify-between gap-4">
+              <LanguageSwitcher
+                locale={locale}
+                label={labels.language}
+                toEn={labels.switchToEn}
+                toSv={labels.switchToSv}
+              />
+              <Link
+                href={`/${locale}/contact`}
+                onClick={() => setOpen(false)}
+                className="btn btn-primary"
+              >
+                {cta}
+              </Link>
+            </div>
           </div>
         </nav>
       </div>
