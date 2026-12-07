@@ -4,9 +4,10 @@ Bilingual (English / Swedish) marketing site for **MYFASSET**, the brand of
 **Myfasset AB** — a Swedish software company in Halmstad building SaaS
 platforms, web applications and mobile apps.
 
-Built with Next.js App Router, TypeScript and Tailwind CSS. The site is fully
-static, ships its own fonts and is designed to be deployed on Vercel, Render or
-any Node.js host.
+Built with Next.js App Router, TypeScript and Tailwind CSS. Pages are
+pre-rendered where possible and served by the Next.js Node.js server. The site
+ships its own fonts and can be deployed on Vercel, Render or another Node.js
+host.
 
 ---
 
@@ -27,6 +28,42 @@ any Node.js host.
 
 - Node.js **20.9+**
 - npm 10+
+
+## Deploying on Hostinger
+
+Use a Hostinger plan that supports running Node.js applications, or a VPS.
+Regular static/PHP hosting cannot run this Next.js app as configured: it uses
+the Next.js server for redirects, response headers and image optimization.
+
+1. Push the project to a Git repository and connect it to Hostinger's Node.js
+   app deployment, or upload the repository to your VPS.
+2. Set the app root to the repository root and use Node.js **22** (the version
+   pinned in `.nvmrc`).
+3. Configure the deployment to install dependencies, build, and start the app:
+
+   ```bash
+   npm ci
+   npm run build
+   npm run start
+   ```
+
+   Keep the app running as a Node.js service. On a VPS, configure a reverse
+   proxy and HTTPS in front of it; do not expose the Node.js port directly.
+4. Set `SITE_URL` to `https://myfasset.se` in the Hostinger environment before
+   the build and keep it available when the app runs. This ensures generated
+   SEO metadata, `robots.txt` and `sitemap.xml` use the production domain.
+   Optionally set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` for Search Console.
+   Add environment values in Hostinger, not to the Git repository.
+5. Connect `myfasset.se` to the app in Hostinger, point the domain's DNS to
+   Hostinger as instructed in hPanel, and enable SSL. Make sure both the
+   non-www and `www` hostnames reach the app; the app redirects `www` to the
+   non-www canonical domain.
+6. After deployment, check `/en`, `/robots.txt` and `/sitemap.xml` on the
+   HTTPS domain. The root URL redirects to `/en`.
+
+If your current plan does not offer a Node.js app or VPS, upgrade or choose a
+Node.js-capable plan before deploying; uploading the project files to
+`public_html` alone will not run it.
 
 ## Getting started
 
