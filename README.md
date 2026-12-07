@@ -160,8 +160,9 @@ Twitter tags through `buildMetadata()` in `src/lib/seo.ts`.
 ### Staging protection
 
 Set `NEXT_PUBLIC_SITE_URL` (or `SITE_URL`) to the deployed host. Hosts matching
-`*.onrender.com`, `*.vercel.app`, `*.netlify.app`, `localhost`, `127.0.0.1` or
-`*.local` automatically get:
+`*.onrender.com`, `*.vercel.app`, `*.netlify.app`, `*.hostingersite.com`,
+`*.hstgr.cloud`, `staging.myfasset.se`, `localhost`, `127.0.0.1` or `*.local`
+automatically get:
 
 - `noindex, nofollow, noarchive` metadata
 - `X-Robots-Tag: noindex, nofollow, noarchive` response header

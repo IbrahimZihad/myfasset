@@ -30,7 +30,7 @@ const canonicalUrl = `${parsedUrl.protocol}//${canonicalHost}${
 }`.replace(/\/+$/, "");
 
 const STAGING_HOST_PATTERN =
-  /(^|\.)onrender\.com$|(^|\.)vercel\.app$|(^|\.)netlify\.app$|^localhost$|^127\.0\.0\.1$|^0\.0\.0\.0$|\.local$/;
+  /(^|\.)onrender\.com$|(^|\.)vercel\.app$|(^|\.)netlify\.app$|(^|\.)hostingersite\.com$|(^|\.)hstgr\.cloud$|^staging\.myfasset\.se$|^localhost$|^127\.0\.0\.1$|^0\.0\.0\.0$|\.local$/;
 
 const indexable = !STAGING_HOST_PATTERN.test(canonicalHost);
 
