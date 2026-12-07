@@ -1,6 +1,3 @@
-import type { NextConfig } from "next";
-import { siteConfig } from "./src/data/siteConfig";
-
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
@@ -11,9 +8,26 @@ const securityHeaders = [
   },
 ];
 
+const fallbackUrl = "https://myfasset.se";
+const configuredUrl = (
+  process.env.SITE_URL ??
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  fallbackUrl
+).trim();
+const parsedUrl = new URL(
+  configuredUrl.startsWith("http") ? configuredUrl : `https://${configuredUrl}`,
+);
+const hostname = parsedUrl.hostname.replace(/^www\./, "").toLowerCase();
+const siteUrl = `${parsedUrl.protocol}//${hostname}${
+  parsedUrl.port ? `:${parsedUrl.port}` : ""
+}`.replace(/\/+$/, "");
+const stagingHostPattern =
+  /(^|\.)onrender\.com$|(^|\.)vercel\.app$|(^|\.)netlify\.app$|^localhost$|^127\.0\.0\.1$|^0\.0\.0\.0$|\.local$/;
+const indexable = !stagingHostPattern.test(hostname);
+
 // Belt-and-braces protection for preview hosts. The metadata and robots route
 // already switch to noindex, but a header also covers non-HTML responses.
-const robotsHeaders = siteConfig.indexable
+const robotsHeaders = indexable
   ? []
   : [
       {
@@ -22,18 +36,19 @@ const robotsHeaders = siteConfig.indexable
       },
     ];
 
-const nextConfig: NextConfig = {
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   async redirects() {
     return [
       // Force the non-www canonical host in production.
-      ...(siteConfig.indexable
+      ...(indexable
         ? [
             {
               source: "/:path*",
-              has: [{ type: "host" as const, value: `www.${siteConfig.hostname}` }],
-              destination: `${siteConfig.url}/:path*`,
+              has: [{ type: "host", value: `www.${hostname}` }],
+              destination: `${siteUrl}/:path*`,
               permanent: true,
             },
           ]
