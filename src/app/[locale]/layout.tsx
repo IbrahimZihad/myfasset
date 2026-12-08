@@ -63,7 +63,7 @@ export async function generateMetadata({
       languages: {
         en: `${siteConfig.url}/en`,
         sv: `${siteConfig.url}/sv`,
-        "x-default": `${siteConfig.url}/en`,
+        "x-default": `${siteConfig.url}/sv`,
       },
     },
     verification: siteConfig.verification.google

@@ -42,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: {
           en: routeUrl("en", route.path),
           sv: routeUrl("sv", route.path),
-          "x-default": routeUrl("en", route.path),
+          "x-default": routeUrl("sv", route.path),
         },
       },
     })),

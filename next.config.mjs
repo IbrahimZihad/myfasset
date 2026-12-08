@@ -19,7 +19,7 @@ const nextConfig = {
       {
         source: "/",
         has: [{ type: "host", value: "www.myfasset.se" }],
-        destination: `${siteUrl}/en`,
+        destination: `${siteUrl}/sv`,
         permanent: true,
       },
       {
@@ -30,7 +30,7 @@ const nextConfig = {
       },
       {
         source: "/",
-        destination: `${siteUrl}/en`,
+        destination: `${siteUrl}/sv`,
         permanent: true,
       },
     ];

@@ -4,7 +4,7 @@ import { locales, type Locale } from "@/lib/types";
 export { locales };
 export type { Locale };
 
-export const defaultLocale: Locale = "en";
+export const defaultLocale: Locale = "sv";
 
 export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);

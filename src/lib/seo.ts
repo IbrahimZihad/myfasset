@@ -63,7 +63,7 @@ export function buildMetadata({
       languages: {
         en: enPath,
         sv: svPath,
-        "x-default": enPath,
+        "x-default": svPath,
       },
     },
     openGraph: {

@@ -93,7 +93,7 @@ export function websiteSchema() {
     "@id": `${siteConfig.url}/#website`,
     url: siteConfig.url,
     name: siteConfig.name,
-    inLanguage: ["en", "sv"],
+    inLanguage: ["sv", "en"],
     publisher: { "@id": `${siteConfig.url}/#organization` },
   };
 }
