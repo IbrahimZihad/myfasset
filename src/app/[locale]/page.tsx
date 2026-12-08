@@ -30,6 +30,7 @@ export async function generateMetadata({
   return buildMetadata({
     locale,
     title: t.meta.title,
+    ogTitle: t.meta.ogTitle,
     description: t.meta.description,
     image: t.meta.ogImage,
     imageAlt: t.meta.ogAlt,

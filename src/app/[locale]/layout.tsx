@@ -43,9 +43,18 @@ export async function generateMetadata({
 }: LocaleLayoutProps): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
+  const t = getContent(locale);
+  const ogImage =
+    locale === "sv" ? siteConfig.seo.ogImageSv : siteConfig.seo.ogImage;
 
   return {
     metadataBase: new URL(siteConfig.url),
+    title: {
+      default: t.meta.title,
+      template: "%s | MYFASSET",
+    },
+    description: t.meta.description,
+    keywords: t.meta.keywords,
     applicationName: siteConfig.name,
     authors: [{ name: siteConfig.legalName, url: siteConfig.url }],
     creator: siteConfig.legalName,
@@ -58,6 +67,28 @@ export async function generateMetadata({
       telephone: false,
     },
     manifest: "/manifest.webmanifest",
+    openGraph: {
+      type: "website",
+      url: `${siteConfig.url}/${locale}`,
+      siteName: siteConfig.name,
+      locale: locale === "sv" ? "sv_SE" : "en_US",
+      title: t.meta.ogTitle,
+      description: t.meta.description,
+      images: [
+        {
+          url: ogImage,
+          width: siteConfig.seo.ogImageWidth,
+          height: siteConfig.seo.ogImageHeight,
+          alt: t.meta.ogAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t.meta.ogTitle,
+      description: t.meta.description,
+      images: [ogImage],
+    },
     alternates: {
       canonical: `${siteConfig.url}/${locale}`,
       languages: {

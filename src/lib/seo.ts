@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { content } from "@/data/content";
 import { siteConfig } from "@/data/siteConfig";
 import type { Locale } from "@/lib/types";
 
@@ -26,6 +27,7 @@ export function localizedPath(locale: Locale, path = ""): string {
 interface BuildMetadataInput {
   locale: Locale;
   title: string;
+  ogTitle?: string;
   description: string;
   /** Route without the locale prefix, e.g. "services/saas-development". */
   path?: string;
@@ -38,6 +40,7 @@ interface BuildMetadataInput {
 export function buildMetadata({
   locale,
   title,
+  ogTitle = title,
   description,
   path = "",
   image,
@@ -49,15 +52,14 @@ export function buildMetadata({
   const canonical = absoluteUrl(localized);
   const enPath = absoluteUrl(localizedPath("en", path));
   const svPath = absoluteUrl(localizedPath("sv", path));
-  const socialImage = absoluteUrl(
-    image ?? (locale === "sv" ? siteConfig.seo.ogImageSv : siteConfig.seo.ogImage),
-  );
+  const localeMeta = content[locale].meta;
+  const socialImage = absoluteUrl(image ?? localeMeta.ogImage);
 
   return {
     metadataBase: new URL(siteConfig.url),
     title: { absolute: title },
     description,
-    keywords,
+    keywords: keywords ?? localeMeta.keywords,
     alternates: {
       canonical,
       languages: {
@@ -71,20 +73,20 @@ export function buildMetadata({
       url: canonical,
       siteName: siteConfig.name,
       locale: openGraphLocales[locale],
-      title,
+      title: ogTitle,
       description,
       images: [
         {
           url: socialImage,
           width: siteConfig.seo.ogImageWidth,
           height: siteConfig.seo.ogImageHeight,
-          alt: imageAlt ?? title,
+          alt: imageAlt ?? localeMeta.ogAlt,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: ogTitle,
       description,
       images: [socialImage],
     },
