@@ -1,13 +1,36 @@
 ﻿import Link from "next/link";
 import { Logo } from "@/components/Logo";
+import { getLocations } from "@/data/locations";
 import { getServices } from "@/data/services";
 import { siteConfig } from "@/data/siteConfig";
-import { getContent, type Locale } from "@/lib/i18n";
+import { getContent, locales, type Locale } from "@/lib/i18n";
 
 export function Footer({ locale }: { locale: Locale }) {
   const t = getContent(locale);
   const services = getServices(locale);
   const addressLine = `${siteConfig.address.postalCode} ${siteConfig.address.city}, ${t.contact.addressCountry}`;
+  const localeRoutes = locales.map((routeLocale) => {
+    const routeContent = getContent(routeLocale);
+    return {
+      locale: routeLocale,
+      label: routeLocale === "sv" ? "Svenska sidor" : "English pages",
+      links: [
+        { label: routeContent.common.home, href: `/${routeLocale}` },
+        ...routeContent.nav.map((item) => ({
+          label: item.label,
+          href: `/${routeLocale}${item.href}`,
+        })),
+        ...getServices(routeLocale).map((service) => ({
+          label: service.name,
+          href: `/${routeLocale}/services/${service.slug}`,
+        })),
+        ...getLocations(routeLocale).map((location) => ({
+          label: location.city,
+          href: `/${routeLocale}/locations/${location.slug}`,
+        })),
+      ],
+    };
+  });
 
   return (
     <footer className="bg-navy-deep text-white">
@@ -143,6 +166,29 @@ export function Footer({ locale }: { locale: Locale }) {
               </div>
             </address>
           </div>
+        </div>
+
+        <div className="mt-12 grid gap-8 border-t border-white/10 pt-8 md:grid-cols-2">
+          {localeRoutes.map((routeSet) => (
+            <nav key={routeSet.locale} aria-label={routeSet.label}>
+              <h2 className="font-sans text-xs font-bold uppercase tracking-[0.18em] text-gold-light">
+                {routeSet.label}
+              </h2>
+              <ul className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                {routeSet.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      hrefLang={routeSet.locale}
+                      className="text-sm text-white/75 underline decoration-white/20 underline-offset-4 transition-colors hover:text-gold-light"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">

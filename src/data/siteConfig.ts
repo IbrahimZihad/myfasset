@@ -5,34 +5,12 @@
  * Update the values below and every header, footer, contact block, sitemap,
  * robots file and JSON-LD schema follows automatically.
  *
- * Production: set NEXT_PUBLIC_SITE_URL (or SITE_URL) to the paid domain.
- * Staging:    set it to the .onrender.com / .vercel.app preview URL and the
- *             site automatically switches to noindex, nofollow.
+ * The public canonical origin is fixed to the production domain.
  * ---------------------------------------------------------------------------
  */
 
-const FALLBACK_URL = "https://myfasset.se";
-
-const configuredUrl = (
-  process.env.SITE_URL ??
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  FALLBACK_URL
-).trim();
-
-const parsedUrl = new URL(
-  configuredUrl.startsWith("http") ? configuredUrl : `https://${configuredUrl}`,
-);
-
-// Canonical host is always the non-www version of the configured domain.
-const canonicalHost = parsedUrl.hostname.replace(/^www\./, "").toLowerCase();
-const canonicalUrl = `${parsedUrl.protocol}//${canonicalHost}${
-  parsedUrl.port ? `:${parsedUrl.port}` : ""
-}`.replace(/\/+$/, "");
-
-const STAGING_HOST_PATTERN =
-  /(^|\.)onrender\.com$|(^|\.)vercel\.app$|(^|\.)netlify\.app$|(^|\.)hostingersite\.com$|(^|\.)hstgr\.cloud$|^staging\.myfasset\.se$|^localhost$|^127\.0\.0\.1$|^0\.0\.0\.0$|\.local$/;
-
-const indexable = !STAGING_HOST_PATTERN.test(canonicalHost);
+const canonicalUrl = "https://myfasset.se";
+const canonicalHost = "myfasset.se";
 
 export const siteConfig = {
   /** Public brand name used in the logo, headings and schema. */
@@ -45,7 +23,6 @@ export const siteConfig = {
   alternateName: "Myfasset",
   url: canonicalUrl,
   hostname: canonicalHost,
-  indexable,
   founded: "2021-02-02",
   logo: "/myfasset-logo.png",
   logoWidth: 1100,

@@ -33,7 +33,6 @@ interface BuildMetadataInput {
   imageAlt?: string;
   type?: "website" | "article" | "profile";
   keywords?: string[];
-  noIndex?: boolean;
 }
 
 export function buildMetadata({
@@ -45,13 +44,11 @@ export function buildMetadata({
   imageAlt,
   type = "website",
   keywords,
-  noIndex,
 }: BuildMetadataInput): Metadata {
   const localized = localizedPath(locale, path);
   const canonical = absoluteUrl(localized);
   const enPath = absoluteUrl(localizedPath("en", path));
   const svPath = absoluteUrl(localizedPath("sv", path));
-  const shouldNoIndex = noIndex ?? !siteConfig.indexable;
   const socialImage = absoluteUrl(
     image ?? (locale === "sv" ? siteConfig.seo.ogImageSv : siteConfig.seo.ogImage),
   );
@@ -91,30 +88,7 @@ export function buildMetadata({
       description,
       images: [socialImage],
     },
-    robots: shouldNoIndex
-      ? {
-          index: false,
-          follow: false,
-          nocache: true,
-          googleBot: {
-            index: false,
-            follow: false,
-            "max-image-preview": "none",
-            "max-snippet": 0,
-            "max-video-preview": 0,
-          },
-        }
-      : {
-          index: true,
-          follow: true,
-          googleBot: {
-            index: true,
-            follow: true,
-            "max-image-preview": "large",
-            "max-snippet": -1,
-            "max-video-preview": -1,
-          },
-        },
+    robots: { index: true, follow: true },
   };
 }
 

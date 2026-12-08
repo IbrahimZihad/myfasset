@@ -4,8 +4,6 @@ import { getServices } from "@/data/services";
 import { siteConfig } from "@/data/siteConfig";
 import { locales } from "@/lib/types";
 
-const lastModified = new Date("2026-12-05T00:00:00.000Z");
-
 const indexRoutes = [
   { path: "", priority: 1 },
   { path: "services", priority: 0.9 },
@@ -33,10 +31,7 @@ function routeUrl(locale: string, path: string) {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Staging and preview hosts are noindexed, so they must not advertise a
-  // sitemap either. Production builds emit every canonical, indexable route.
-  if (!siteConfig.indexable) return [];
-
+  const lastModified = new Date();
   return locales.flatMap((locale) =>
     routePaths().map((route) => ({
       url: routeUrl(locale, route.path),

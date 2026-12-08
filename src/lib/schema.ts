@@ -38,6 +38,7 @@ export function organizationSchema(locale: Locale) {
       propertyID: "Organisationsnummer",
       value: siteConfig.organisationNumber,
     },
+    taxID: "559314-7407",
     url: siteConfig.url,
     logo: {
       "@type": "ImageObject",
@@ -47,7 +48,7 @@ export function organizationSchema(locale: Locale) {
     },
     image: absoluteUrl(siteConfig.seo.ogImage),
     email: siteConfig.email,
-    telephone: siteConfig.phone.display,
+    telephone: "+46700079377",
     foundingDate: siteConfig.founded,
     slogan:
       locale === "sv"

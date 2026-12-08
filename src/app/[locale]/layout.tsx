@@ -58,33 +58,18 @@ export async function generateMetadata({
       telephone: false,
     },
     manifest: "/manifest.webmanifest",
+    alternates: {
+      canonical: `${siteConfig.url}/${locale}`,
+      languages: {
+        en: `${siteConfig.url}/en`,
+        sv: `${siteConfig.url}/sv`,
+        "x-default": `${siteConfig.url}/en`,
+      },
+    },
     verification: siteConfig.verification.google
       ? { google: siteConfig.verification.google }
       : undefined,
-    robots: siteConfig.indexable
-      ? {
-          index: true,
-          follow: true,
-          googleBot: {
-            index: true,
-            follow: true,
-            "max-video-preview": -1,
-            "max-image-preview": "large",
-            "max-snippet": -1,
-          },
-        }
-      : {
-          index: false,
-          follow: false,
-          nocache: true,
-          googleBot: {
-            index: false,
-            follow: false,
-            "max-image-preview": "none",
-            "max-snippet": 0,
-            "max-video-preview": 0,
-          },
-        },
+    robots: { index: true, follow: true },
   };
 }
 

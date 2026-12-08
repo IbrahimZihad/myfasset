@@ -174,7 +174,6 @@
 /* Scroll reveal: visible by default, then animated only when JS is available. */
 @media (prefers-reduced-motion: no-preference) {
   html.js [data-reveal] {
-    opacity: 0;
     transform: translateY(18px);
   }
 
